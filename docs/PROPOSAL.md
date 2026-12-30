@@ -9,7 +9,7 @@
 | 3 | 식별자와 시작 시각을 따라 막을 내리는 때를 찾는다. 판단에 쓰인 연결을 끊어 재검사한다. | 공연 → T5.txt → K8.txt → 연결 → 거절 → 자료 |
 | 4 | 로컬 후보 탐색과 생성형 AI의 역할, 독립 검토 조건, 출력 검증과 실험 상태를 밝힌다. | `megafolder/bridge.py` · `trials.py` · `contracts.py` · `postcheck.py` |
 | 5 | 기존 원문과 새 버전을 대조한다. 승인본과 남은 검토를 다음 작업자에게 넘긴다. | 드라마 → 수정본 만들기 → 저장하기 → 버전 승인 → 다음 AI에 넘기기 |
-| 6 | 기존 회귀, 알려진 사례, 개선에 사용한 자료와 마지막 세 프로젝트의 첫 검사를 구분한다. | [측정표와 실패 기록](TEST_REPORT.md) · `tools/transfer.py` · `tools/challenge.py` |
+| 6 | 기존 회귀, 알려진 사례, 개선에 사용한 자료와 마지막 세 프로젝트의 첫 검사를 구분한다. | [측정표와 실패 기록](TEST_REPORT.md) · `tools/transfer.py` · `tools/challenge.py` · `tools/followup.py` |
 | 7 | 심사자가 직접 확인할 순서, 사용 범위와 향후 검증 과제를 제시한다. | [실행 안내](../README.md) · [기능 범위](LIMITS.md) |
 
 ## 구현과 검증 범위

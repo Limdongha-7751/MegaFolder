@@ -100,10 +100,10 @@ def _recheck_receipt(item, files, change):
 
 def compare_trial(group, history):
     """Compare immutable, current trial receipts. Never ask a provider to see another's output."""
-    from . import scoped
+    from . import reserve
     files, change=trial_inputs(group)
-    links=scoped.discover(files)
-    local=scoped.impact(files,change,links)
+    links=reserve.discover(files)
+    local=reserve.impact(files,change,links)
     rows={"local":local}
     checked={}
     raw_links={}

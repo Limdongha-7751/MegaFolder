@@ -1,0 +1,6 @@
+{
+  "locked": "2026-12-31T02:36:31+09:00",
+  "sha256": {
+    "tests/fixtures/additional.legacy.json": "e61b754577ec740a1590503a34a99831de89897bbb87beb73f38a657d49c8a6b"
+  }
+}

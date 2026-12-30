@@ -1,0 +1,6765 @@
+{
+  "when": "2026-12-31T05:21:34+09:00",
+  "repetitions": 7,
+  "modelRequests": 0,
+  "accountChange": null,
+  "legacy": "1.0 saved results, 7 repetitions",
+  "methods": {
+    "search": {
+      "summary": {
+        "known": {
+          "files": 8,
+          "matched": 5,
+          "expectedEdits": 5,
+          "edits": 2,
+          "trueEdits": 2,
+          "missed": 3,
+          "wrong": 3,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 2,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 40.0,
+          "precision": 100.0,
+          "missRate": 60.0,
+          "errorRate": 37.5,
+          "reviewRate": 0.0,
+          "quoteRate": null,
+          "indirectRecall": 0.0,
+          "medianMs": 0.0038,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "D",
+            "E"
+          ],
+          "status": "측정"
+        },
+        "earlier": {
+          "files": 14,
+          "matched": 8,
+          "expectedEdits": 6,
+          "edits": 6,
+          "trueEdits": 3,
+          "missed": 3,
+          "wrong": 6,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 3,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 50.0,
+          "precision": 50.0,
+          "missRate": 50.0,
+          "errorRate": 42.86,
+          "reviewRate": 0.0,
+          "quoteRate": null,
+          "indirectRecall": 0.0,
+          "medianMs": 0.004,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "F",
+            "G",
+            "H"
+          ],
+          "status": "측정"
+        },
+        "rechecked": {
+          "files": 14,
+          "matched": 7,
+          "expectedEdits": 6,
+          "edits": 7,
+          "trueEdits": 3,
+          "missed": 3,
+          "wrong": 7,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 3,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 50.0,
+          "precision": 42.86,
+          "missRate": 50.0,
+          "errorRate": 50.0,
+          "reviewRate": 0.0,
+          "quoteRate": null,
+          "indirectRecall": 0.0,
+          "medianMs": 0.0041,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "I",
+            "J",
+            "K"
+          ],
+          "status": "측정"
+        },
+        "followup": {
+          "files": 14,
+          "matched": 7,
+          "expectedEdits": 6,
+          "edits": 7,
+          "trueEdits": 3,
+          "missed": 3,
+          "wrong": 7,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 3,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 50.0,
+          "precision": 42.86,
+          "missRate": 50.0,
+          "errorRate": 50.0,
+          "reviewRate": 0.0,
+          "quoteRate": null,
+          "indirectRecall": 0.0,
+          "medianMs": 0.0034,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "L",
+            "M",
+            "N"
+          ],
+          "status": "측정"
+        },
+        "additional": {
+          "files": 15,
+          "matched": 6,
+          "expectedEdits": 7,
+          "edits": 8,
+          "trueEdits": 3,
+          "missed": 4,
+          "wrong": 9,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 4,
+          "detectedIndirect": 1,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 42.86,
+          "precision": 37.5,
+          "missRate": 57.14,
+          "errorRate": 60.0,
+          "reviewRate": 0.0,
+          "quoteRate": null,
+          "indirectRecall": 25.0,
+          "medianMs": 0.0038,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "status": "측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [
+            {
+              "name": "대본.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "배경설정.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "인물설정.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "장면지시서.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0032,
+          "times": [
+            0.4077,
+            0.007,
+            0.0039,
+            0.0032,
+            0.0031,
+            0.0029,
+            0.0029
+          ],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [
+            {
+              "name": "K8.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "N4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "T5.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "X1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0044,
+          "times": [
+            0.0098,
+            0.0054,
+            0.0048,
+            0.0044,
+            0.0044,
+            0.0044,
+            0.0042
+          ],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [
+            {
+              "name": "C3.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "H6.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "M7.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "R2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.004,
+          "times": [
+            0.0104,
+            0.005,
+            0.004,
+            0.0037,
+            0.0039,
+            0.0043,
+            0.0035
+          ],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [
+            {
+              "name": "B4.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "D8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "J5.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "P6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "Y9.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0035,
+          "times": [
+            0.0087,
+            0.0046,
+            0.0036,
+            0.0033,
+            0.0033,
+            0.0035,
+            0.0032
+          ],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [
+            {
+              "name": "A8.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "F9.txt",
+              "expected": "검토",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "S2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "V3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "W1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0052,
+          "times": [
+            0.0109,
+            0.0064,
+            0.0052,
+            0.0053,
+            0.0052,
+            0.0052,
+            0.0051
+          ],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [
+            {
+              "name": "문서11.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서12.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서13.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서14.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0029,
+          "times": [
+            0.009,
+            0.0037,
+            0.0031,
+            0.0029,
+            0.0029,
+            0.0028,
+            0.0029
+          ],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [
+            {
+              "name": "기록41.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록42.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록43.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록44.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록45.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0041,
+          "times": [
+            0.0111,
+            0.0051,
+            0.0051,
+            0.0041,
+            0.0039,
+            0.0038,
+            0.0038
+          ],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [
+            {
+              "name": "a1.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "b8.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "c3.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "d7.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "e2.txt",
+              "expected": "검토",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0046,
+          "times": [
+            0.0137,
+            0.0057,
+            0.0048,
+            0.0044,
+            0.0043,
+            0.0046,
+            0.0046
+          ],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [
+            {
+              "name": "note-02.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-18.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-24.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-61.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-95.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0034,
+          "times": [
+            0.0104,
+            0.0047,
+            0.0035,
+            0.0034,
+            0.0034,
+            0.0033,
+            0.0034
+          ],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [
+            {
+              "name": "b-17.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "g-06.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "n-03.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "v-90.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0031,
+          "times": [
+            0.007,
+            0.0039,
+            0.0033,
+            0.0031,
+            0.0029,
+            0.003,
+            0.0029
+          ],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [
+            {
+              "name": "s-09.txt",
+              "expected": "검토",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-48.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-52.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-67.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0034,
+          "times": [
+            0.0077,
+            0.0044,
+            0.0036,
+            0.0034,
+            0.0034,
+            0.0034,
+            0.0033
+          ],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [
+            {
+              "name": "기초-68.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "배포-96.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "분류-53.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "운영-09.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "현장-24.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0038,
+          "times": [
+            0.0098,
+            0.0052,
+            0.0039,
+            0.0038,
+            0.0037,
+            0.0037,
+            0.0037
+          ],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [
+            {
+              "name": "a39.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "c4.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "n3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "t1.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "z6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.006,
+          "times": [
+            0.0115,
+            0.0073,
+            0.0063,
+            0.006,
+            0.0058,
+            0.0058,
+            0.0057
+          ],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [
+            {
+              "name": "게시판.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "뒷면.txt",
+              "expected": "검토",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "소나무.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "출입구.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "흰돌.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 0,
+              "validReferences": 0,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 0.0033,
+          "times": [
+            0.0078,
+            0.0042,
+            0.0035,
+            0.0033,
+            0.0032,
+            0.0033,
+            0.0033
+          ],
+          "requests": 0
+        }
+      ]
+    },
+    "legacy": {
+      "summary": {
+        "known": {
+          "files": 8,
+          "matched": 1,
+          "expectedEdits": 5,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 5,
+          "wrong": 7,
+          "review": 6,
+          "validQuotes": 9,
+          "quotes": 9,
+          "indirect": 2,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 0.0,
+          "precision": null,
+          "missRate": 100.0,
+          "errorRate": 87.5,
+          "reviewRate": 75.0,
+          "quoteRate": 100.0,
+          "indirectRecall": 0.0,
+          "medianMs": 2.8088,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "D",
+            "E"
+          ],
+          "status": "측정"
+        },
+        "earlier": {
+          "files": 14,
+          "matched": 5,
+          "expectedEdits": 6,
+          "edits": 2,
+          "trueEdits": 1,
+          "missed": 5,
+          "wrong": 9,
+          "review": 6,
+          "validQuotes": 14,
+          "quotes": 14,
+          "indirect": 3,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 16.67,
+          "precision": 50.0,
+          "missRate": 83.33,
+          "errorRate": 64.29,
+          "reviewRate": 42.86,
+          "quoteRate": 100.0,
+          "indirectRecall": 0.0,
+          "medianMs": 2.7215,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "F",
+            "G",
+            "H"
+          ],
+          "status": "측정"
+        },
+        "rechecked": {
+          "files": 14,
+          "matched": 5,
+          "expectedEdits": 6,
+          "edits": 2,
+          "trueEdits": 1,
+          "missed": 5,
+          "wrong": 9,
+          "review": 8,
+          "validQuotes": 15,
+          "quotes": 15,
+          "indirect": 3,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 1,
+          "recall": 16.67,
+          "precision": 50.0,
+          "missRate": 83.33,
+          "errorRate": 64.29,
+          "reviewRate": 57.14,
+          "quoteRate": 100.0,
+          "indirectRecall": 0.0,
+          "medianMs": 2.3952,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "I",
+            "J",
+            "K"
+          ],
+          "status": "측정"
+        },
+        "followup": {
+          "files": 14,
+          "matched": 1,
+          "expectedEdits": 6,
+          "edits": 1,
+          "trueEdits": 0,
+          "missed": 6,
+          "wrong": 13,
+          "review": 11,
+          "validQuotes": 15,
+          "quotes": 15,
+          "indirect": 3,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "missRate": 100.0,
+          "errorRate": 92.86,
+          "reviewRate": 78.57,
+          "quoteRate": 100.0,
+          "indirectRecall": 0.0,
+          "medianMs": 2.2249,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "L",
+            "M",
+            "N"
+          ],
+          "status": "측정"
+        },
+        "additional": {
+          "files": 15,
+          "matched": 3,
+          "expectedEdits": 7,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 7,
+          "wrong": 12,
+          "review": 13,
+          "validQuotes": 16,
+          "quotes": 16,
+          "indirect": 4,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": 0.0,
+          "precision": null,
+          "missRate": 100.0,
+          "errorRate": 80.0,
+          "reviewRate": 86.67,
+          "quoteRate": 100.0,
+          "indirectRecall": 0.0,
+          "medianMs": 4.8465,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "status": "측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [
+            {
+              "name": "대본.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "배경설정.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "인물설정.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "장면지시서.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.6612,
+          "times": [
+            8.6677,
+            3.0373,
+            2.4231,
+            2.6612,
+            2.1846,
+            1.9949,
+            3.2953
+          ],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [
+            {
+              "name": "K8.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "N4.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "T5.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": false,
+              "evidence": [
+                "N4.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "X1.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.9564,
+          "times": [
+            2.8032,
+            2.9564,
+            2.799,
+            3.4149,
+            3.0423,
+            3.3341,
+            2.7838
+          ],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [
+            {
+              "name": "C3.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "H6.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "M7.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "대상 구절의 ‘15분’을 ‘11시’으로 변경하세요."
+            },
+            {
+              "name": "R2.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.7215,
+          "times": [
+            2.7215,
+            3.3221,
+            2.3843,
+            2.9023,
+            2.2364,
+            2.7114,
+            2.7296
+          ],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [
+            {
+              "name": "B4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "D8.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "J5.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "P6.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "Y9.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.7485,
+          "times": [
+            2.9482,
+            2.5663,
+            2.749,
+            2.6363,
+            2.4967,
+            2.7485,
+            3.2565
+          ],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [
+            {
+              "name": "A8.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "F9.txt",
+              "expected": "검토",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": "해당 대상의 84도만 90도으로 변경하세요."
+            },
+            {
+              "name": "S2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "V3.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "W1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.6972,
+          "times": [
+            3.2823,
+            2.4208,
+            2.2448,
+            2.4801,
+            2.8843,
+            2.7983,
+            2.6972
+          ],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [
+            {
+              "name": "문서11.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서12.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": false,
+              "evidence": [
+                "문서11.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "문서13.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서14.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.3952,
+          "times": [
+            2.3952,
+            3.0085,
+            2.3226,
+            2.9982,
+            2.6678,
+            2.1959,
+            2.3732
+          ],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [
+            {
+              "name": "기록41.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록42.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록43.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록44.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록45.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.2035,
+          "times": [
+            2.4676,
+            2.1796,
+            2.3802,
+            2.0476,
+            2.0921,
+            2.2035,
+            2.6363
+          ],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [
+            {
+              "name": "a1.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "해당 대상의 45분만 55분으로 변경하세요."
+            },
+            {
+              "name": "b8.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "c3.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "d7.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": "해당 대상의 45분만 55분으로 변경하세요."
+            },
+            {
+              "name": "e2.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.5106,
+          "times": [
+            3.6776,
+            3.5457,
+            3.5106,
+            3.6341,
+            3.2433,
+            2.3592,
+            2.3509
+          ],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [
+            {
+              "name": "note-02.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-18.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-24.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-61.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-95.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.356,
+          "times": [
+            5.7863,
+            2.4779,
+            2.3171,
+            2.3341,
+            2.356,
+            2.3651,
+            2.3049
+          ],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [
+            {
+              "name": "b-17.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "g-06.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": false,
+              "evidence": [
+                "b-17.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "n-03.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "v-90.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 1.9512,
+          "times": [
+            2.131,
+            1.8839,
+            1.9903,
+            1.9512,
+            1.9818,
+            1.8863,
+            1.931
+          ],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [
+            {
+              "name": "s-09.txt",
+              "expected": "검토",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": "해당 대상의 17도만 19도으로 변경하세요."
+            },
+            {
+              "name": "s-14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-48.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-52.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-67.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.2249,
+          "times": [
+            2.9,
+            2.3165,
+            2.2249,
+            2.2956,
+            2.2124,
+            2.215,
+            2.1983
+          ],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [
+            {
+              "name": "기초-68.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "배포-96.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "분류-53.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "운영-09.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "현장-24.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 4.8465,
+          "times": [
+            19.5474,
+            3.9674,
+            4.7814,
+            4.8465,
+            4.3301,
+            5.41,
+            5.6552
+          ],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [
+            {
+              "name": "a39.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "c4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "n3.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "t1.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "z6.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 5.1796,
+          "times": [
+            5.1796,
+            5.4845,
+            4.4129,
+            4.6985,
+            6.4679,
+            5.3825,
+            3.4459
+          ],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [
+            {
+              "name": "게시판.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "뒷면.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "소나무.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": false,
+              "evidence": [
+                "흰돌.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "출입구.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "흰돌.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 4.435,
+          "times": [
+            3.7644,
+            3.9087,
+            5.6845,
+            4.435,
+            4.2387,
+            4.7252,
+            4.5556
+          ],
+          "requests": 0
+        }
+      ]
+    },
+    "local": {
+      "summary": {
+        "known": {
+          "files": 8,
+          "matched": 8,
+          "expectedEdits": 5,
+          "edits": 5,
+          "trueEdits": 5,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 12,
+          "quotes": 12,
+          "indirect": 2,
+          "detectedIndirect": 2,
+          "groundedValues": 2,
+          "correctValues": 5,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 0.0,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 2.1543,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "D",
+            "E"
+          ],
+          "status": "측정"
+        },
+        "earlier": {
+          "files": 14,
+          "matched": 14,
+          "expectedEdits": 6,
+          "edits": 6,
+          "trueEdits": 6,
+          "missed": 0,
+          "wrong": 0,
+          "review": 1,
+          "validQuotes": 24,
+          "quotes": 24,
+          "indirect": 3,
+          "detectedIndirect": 3,
+          "groundedValues": 3,
+          "correctValues": 6,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 7.14,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 2.4269,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "F",
+            "G",
+            "H"
+          ],
+          "status": "측정"
+        },
+        "rechecked": {
+          "files": 14,
+          "matched": 9,
+          "expectedEdits": 6,
+          "edits": 4,
+          "trueEdits": 3,
+          "missed": 3,
+          "wrong": 5,
+          "review": 4,
+          "validQuotes": 17,
+          "quotes": 17,
+          "indirect": 3,
+          "detectedIndirect": 1,
+          "groundedValues": 1,
+          "correctValues": 3,
+          "recall": 50.0,
+          "precision": 75.0,
+          "missRate": 50.0,
+          "errorRate": 35.71,
+          "reviewRate": 28.57,
+          "quoteRate": 100.0,
+          "indirectRecall": 33.33,
+          "medianMs": 3.6266,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "I",
+            "J",
+            "K"
+          ],
+          "status": "측정"
+        },
+        "followup": {
+          "files": 14,
+          "matched": 8,
+          "expectedEdits": 6,
+          "edits": 4,
+          "trueEdits": 4,
+          "missed": 2,
+          "wrong": 6,
+          "review": 7,
+          "validQuotes": 20,
+          "quotes": 20,
+          "indirect": 3,
+          "detectedIndirect": 2,
+          "groundedValues": 2,
+          "correctValues": 4,
+          "recall": 66.67,
+          "precision": 100.0,
+          "missRate": 33.33,
+          "errorRate": 42.86,
+          "reviewRate": 50.0,
+          "quoteRate": 100.0,
+          "indirectRecall": 66.67,
+          "medianMs": 2.6256,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "L",
+            "M",
+            "N"
+          ],
+          "status": "측정"
+        },
+        "additional": {
+          "files": 15,
+          "matched": 10,
+          "expectedEdits": 7,
+          "edits": 3,
+          "trueEdits": 3,
+          "missed": 4,
+          "wrong": 5,
+          "review": 5,
+          "validQuotes": 19,
+          "quotes": 19,
+          "indirect": 4,
+          "detectedIndirect": 1,
+          "groundedValues": 1,
+          "correctValues": 3,
+          "recall": 42.86,
+          "precision": 100.0,
+          "missRate": 57.14,
+          "errorRate": 33.33,
+          "reviewRate": 33.33,
+          "quoteRate": 100.0,
+          "indirectRecall": 25.0,
+          "medianMs": 2.5541,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "status": "측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [
+            {
+              "name": "대본.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "인물설정.txt"
+              ],
+              "suggestion": "나이 차 ‘다섯 살’ → ‘두 살’로 변경하세요."
+            },
+            {
+              "name": "배경설정.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "인물설정.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "현재 시점의 순영 나이만 78세 → 75세로 변경하세요."
+            },
+            {
+              "name": "장면지시서.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "현재 시점의 주인공 나이만 78세 → 75세로 변경하세요."
+            }
+          ],
+          "ms": 1.9223,
+          "times": [
+            4.1361,
+            2.1027,
+            1.7615,
+            1.726,
+            2.2117,
+            1.9223,
+            1.6506
+          ],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [
+            {
+              "name": "K8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "N4.txt",
+                "T5.txt"
+              ],
+              "suggestion": "후속 동작의 시각을 9초 → 11초로 변경하세요."
+            },
+            {
+              "name": "N4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "T5.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "N4.txt"
+              ],
+              "suggestion": "‘Z9=6’ → ‘Z9=8’로 변경하세요."
+            },
+            {
+              "name": "X1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.3862,
+          "times": [
+            4.285,
+            2.2638,
+            2.7653,
+            2.3862,
+            2.3137,
+            2.8102,
+            2.3465
+          ],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [
+            {
+              "name": "C3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "R2.txt",
+                "M7.txt"
+              ],
+              "suggestion": "09시 35분 → 10시 25분"
+            },
+            {
+              "name": "H6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "M7.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "R2.txt"
+              ],
+              "suggestion": "Q13의 10시 15분 → 11시 05분"
+            },
+            {
+              "name": "R2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.2861,
+          "times": [
+            2.7406,
+            2.1259,
+            2.9995,
+            2.3269,
+            2.0787,
+            2.2861,
+            2.0979
+          ],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [
+            {
+              "name": "B4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "D8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "J5.txt"
+              ],
+              "suggestion": "LP43의 16,000원 → 18,000원"
+            },
+            {
+              "name": "J5.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "P6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "Y9.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 4,
+              "validReferences": 4,
+              "matched": true,
+              "evidence": [
+                "J5.txt",
+                "D8.txt",
+                "P6.txt"
+              ],
+              "suggestion": "13,600원 → 15,300원"
+            }
+          ],
+          "ms": 2.6904,
+          "times": [
+            2.9618,
+            2.8716,
+            2.3945,
+            3.2437,
+            2.2932,
+            2.5497,
+            2.6904
+          ],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [
+            {
+              "name": "A8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "W1.txt",
+                "V3.txt"
+              ],
+              "suggestion": "87도 → 93도"
+            },
+            {
+              "name": "F9.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "S2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "V3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "W1.txt"
+              ],
+              "suggestion": "K32의 84도 → 90도"
+            },
+            {
+              "name": "W1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.4269,
+          "times": [
+            3.2621,
+            2.5203,
+            2.3372,
+            2.4269,
+            2.337,
+            2.3576,
+            3.237
+          ],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [
+            {
+              "name": "문서11.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서12.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "문서11.txt"
+              ],
+              "suggestion": "RD81의 14시 30분 → 15시 10분"
+            },
+            {
+              "name": "문서13.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "문서11.txt",
+                "문서12.txt"
+              ],
+              "suggestion": "14시 05분 → 14시 45분"
+            },
+            {
+              "name": "문서14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.8047,
+          "times": [
+            2.3044,
+            3.634,
+            2.8857,
+            3.5249,
+            2.1738,
+            2.1874,
+            2.8047
+          ],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [
+            {
+              "name": "기록41.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록42.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록43.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록44.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록45.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.6266,
+          "times": [
+            3.8083,
+            3.5963,
+            3.7322,
+            2.3336,
+            2.193,
+            3.9321,
+            3.6266
+          ],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [
+            {
+              "name": "a1.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "해당 대상의 45분만 55분으로 변경하세요."
+            },
+            {
+              "name": "b8.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "c3.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "d7.txt",
+              "expected": "유지",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": "해당 대상의 45분만 55분으로 변경하세요."
+            },
+            {
+              "name": "e2.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.7668,
+          "times": [
+            4.0821,
+            4.188,
+            3.7668,
+            6.7386,
+            3.2602,
+            3.5669,
+            3.0902
+          ],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [
+            {
+              "name": "note-02.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-18.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-24.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-61.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-95.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.3883,
+          "times": [
+            3.091,
+            3.9357,
+            3.9503,
+            3.8418,
+            2.7183,
+            3.3883,
+            2.6404
+          ],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [
+            {
+              "name": "b-17.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "g-06.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "b-17.txt"
+              ],
+              "suggestion": "BR6의 16시 20분 → 16시 55분"
+            },
+            {
+              "name": "n-03.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "b-17.txt",
+                "g-06.txt"
+              ],
+              "suggestion": "16시 08분 → 16시 43분"
+            },
+            {
+              "name": "v-90.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.6256,
+          "times": [
+            2.6256,
+            2.5515,
+            2.1251,
+            2.4559,
+            2.9344,
+            2.988,
+            2.6712
+          ],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [
+            {
+              "name": "s-09.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-48.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "s-14.txt"
+              ],
+              "suggestion": "CX7의 17도 → 19도"
+            },
+            {
+              "name": "s-52.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "s-14.txt",
+                "s-48.txt"
+              ],
+              "suggestion": "21도 → 23도"
+            },
+            {
+              "name": "s-67.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.4829,
+          "times": [
+            2.5171,
+            2.6538,
+            2.3971,
+            2.373,
+            2.578,
+            2.3289,
+            2.4829
+          ],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [
+            {
+              "name": "기초-68.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "배포-96.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "분류-53.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "운영-09.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "현장-24.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.6784,
+          "times": [
+            3.067,
+            2.6784,
+            3.3696,
+            2.469,
+            3.0517,
+            2.6268,
+            2.4974
+          ],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [
+            {
+              "name": "a39.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "c4.txt"
+              ],
+              "suggestion": "YM2의 12% → 10%"
+            },
+            {
+              "name": "c4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "n3.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "t1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "z6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.512,
+          "times": [
+            2.6944,
+            2.6199,
+            2.4868,
+            2.4889,
+            2.512,
+            2.4879,
+            2.9098
+          ],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [
+            {
+              "name": "게시판.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "흰돌.txt",
+                "소나무.txt"
+              ],
+              "suggestion": "12시 40분 → 12시 55분"
+            },
+            {
+              "name": "뒷면.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "소나무.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "흰돌.txt"
+              ],
+              "suggestion": "HK8의 13시 05분 → 13시 20분"
+            },
+            {
+              "name": "출입구.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "흰돌.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.5541,
+          "times": [
+            2.8669,
+            3.5807,
+            2.5541,
+            2.5924,
+            2.4091,
+            2.4667,
+            2.3974
+          ],
+          "requests": 0
+        }
+      ]
+    },
+    "scoped": {
+      "summary": {
+        "known": {
+          "files": 8,
+          "matched": 8,
+          "expectedEdits": 5,
+          "edits": 5,
+          "trueEdits": 5,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 12,
+          "quotes": 12,
+          "indirect": 2,
+          "detectedIndirect": 2,
+          "groundedValues": 2,
+          "correctValues": 5,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 0.0,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 2.2172,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "D",
+            "E"
+          ],
+          "status": "측정"
+        },
+        "earlier": {
+          "files": 14,
+          "matched": 14,
+          "expectedEdits": 6,
+          "edits": 6,
+          "trueEdits": 6,
+          "missed": 0,
+          "wrong": 0,
+          "review": 1,
+          "validQuotes": 24,
+          "quotes": 24,
+          "indirect": 3,
+          "detectedIndirect": 3,
+          "groundedValues": 3,
+          "correctValues": 6,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 7.14,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 2.5198,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "F",
+            "G",
+            "H"
+          ],
+          "status": "측정"
+        },
+        "rechecked": {
+          "files": 14,
+          "matched": 14,
+          "expectedEdits": 6,
+          "edits": 6,
+          "trueEdits": 6,
+          "missed": 0,
+          "wrong": 0,
+          "review": 1,
+          "validQuotes": 23,
+          "quotes": 23,
+          "indirect": 3,
+          "detectedIndirect": 3,
+          "groundedValues": 3,
+          "correctValues": 6,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 7.14,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 3.9812,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "I",
+            "J",
+            "K"
+          ],
+          "status": "측정"
+        },
+        "followup": {
+          "files": 14,
+          "matched": 9,
+          "expectedEdits": 6,
+          "edits": 5,
+          "trueEdits": 5,
+          "missed": 1,
+          "wrong": 5,
+          "review": 6,
+          "validQuotes": 20,
+          "quotes": 20,
+          "indirect": 3,
+          "detectedIndirect": 2,
+          "groundedValues": 2,
+          "correctValues": 5,
+          "recall": 83.33,
+          "precision": 100.0,
+          "missRate": 16.67,
+          "errorRate": 35.71,
+          "reviewRate": 42.86,
+          "quoteRate": 100.0,
+          "indirectRecall": 66.67,
+          "medianMs": 2.5953,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "L",
+            "M",
+            "N"
+          ],
+          "status": "측정"
+        },
+        "additional": {
+          "files": 15,
+          "matched": 11,
+          "expectedEdits": 7,
+          "edits": 4,
+          "trueEdits": 4,
+          "missed": 3,
+          "wrong": 4,
+          "review": 4,
+          "validQuotes": 19,
+          "quotes": 19,
+          "indirect": 4,
+          "detectedIndirect": 1,
+          "groundedValues": 1,
+          "correctValues": 4,
+          "recall": 57.14,
+          "precision": 100.0,
+          "missRate": 42.86,
+          "errorRate": 26.67,
+          "reviewRate": 26.67,
+          "quoteRate": 100.0,
+          "indirectRecall": 25.0,
+          "medianMs": 3.2248,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "status": "측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [
+            {
+              "name": "대본.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "인물설정.txt"
+              ],
+              "suggestion": "나이 차 ‘다섯 살’ → ‘두 살’로 변경하세요."
+            },
+            {
+              "name": "배경설정.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "인물설정.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "현재 시점의 순영 나이만 78세 → 75세로 변경하세요."
+            },
+            {
+              "name": "장면지시서.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "현재 시점의 주인공 나이만 78세 → 75세로 변경하세요."
+            }
+          ],
+          "ms": 1.8455,
+          "times": [
+            1.984,
+            2.135,
+            1.6975,
+            1.6475,
+            1.8455,
+            1.8786,
+            1.6787
+          ],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [
+            {
+              "name": "K8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "N4.txt",
+                "T5.txt"
+              ],
+              "suggestion": "후속 동작의 시각을 9초 → 11초로 변경하세요."
+            },
+            {
+              "name": "N4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "T5.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "N4.txt"
+              ],
+              "suggestion": "‘Z9=6’ → ‘Z9=8’로 변경하세요."
+            },
+            {
+              "name": "X1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.5888,
+          "times": [
+            2.7468,
+            4.0192,
+            3.1294,
+            2.4774,
+            2.114,
+            2.5888,
+            2.4864
+          ],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [
+            {
+              "name": "C3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "R2.txt",
+                "M7.txt"
+              ],
+              "suggestion": "09시 35분 → 10시 25분"
+            },
+            {
+              "name": "H6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "M7.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "R2.txt"
+              ],
+              "suggestion": "Q13의 10시 15분 → 11시 05분"
+            },
+            {
+              "name": "R2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.1658,
+          "times": [
+            2.1132,
+            2.5994,
+            2.2449,
+            2.1658,
+            2.4586,
+            2.1202,
+            2.1054
+          ],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [
+            {
+              "name": "B4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "D8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "J5.txt"
+              ],
+              "suggestion": "LP43의 16,000원 → 18,000원"
+            },
+            {
+              "name": "J5.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "P6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "Y9.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 4,
+              "validReferences": 4,
+              "matched": true,
+              "evidence": [
+                "J5.txt",
+                "D8.txt",
+                "P6.txt"
+              ],
+              "suggestion": "13,600원 → 15,300원"
+            }
+          ],
+          "ms": 2.64,
+          "times": [
+            2.3554,
+            3.0723,
+            2.64,
+            2.3492,
+            2.5595,
+            2.6685,
+            3.1602
+          ],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [
+            {
+              "name": "A8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "W1.txt",
+                "V3.txt"
+              ],
+              "suggestion": "87도 → 93도"
+            },
+            {
+              "name": "F9.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "S2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "V3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "W1.txt"
+              ],
+              "suggestion": "K32의 84도 → 90도"
+            },
+            {
+              "name": "W1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.5198,
+          "times": [
+            2.4186,
+            2.5484,
+            2.4843,
+            2.347,
+            3.0379,
+            2.8343,
+            2.5198
+          ],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [
+            {
+              "name": "문서11.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서12.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "문서11.txt"
+              ],
+              "suggestion": "RD81의 14시 30분 → 15시 10분"
+            },
+            {
+              "name": "문서13.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "문서11.txt",
+                "문서12.txt"
+              ],
+              "suggestion": "14시 05분 → 14시 45분"
+            },
+            {
+              "name": "문서14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.6661,
+          "times": [
+            2.2969,
+            2.8988,
+            2.6016,
+            2.3646,
+            3.1112,
+            2.6661,
+            2.9617
+          ],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [
+            {
+              "name": "기록41.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "6명 → 8명"
+            },
+            {
+              "name": "기록42.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "기록41.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "기록43.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "기록41.txt",
+                "기록42.txt"
+              ],
+              "suggestion": "열두 벌 → 열여섯 벌"
+            },
+            {
+              "name": "기록44.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록45.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.9812,
+          "times": [
+            6.9061,
+            4.6458,
+            3.9812,
+            4.441,
+            3.8379,
+            3.2536,
+            3.3071
+          ],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [
+            {
+              "name": "a1.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "45분 → 55분"
+            },
+            {
+              "name": "b8.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "a1.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "c3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "a1.txt",
+                "b8.txt"
+              ],
+              "suggestion": "75분 → 85분"
+            },
+            {
+              "name": "d7.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "e2.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 5.3865,
+          "times": [
+            5.3988,
+            4.2956,
+            5.3865,
+            5.7402,
+            4.3977,
+            5.5861,
+            4.2107
+          ],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [
+            {
+              "name": "note-02.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-18.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-24.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-61.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "14명 → 18명"
+            },
+            {
+              "name": "note-95.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 4.2127,
+          "times": [
+            4.9888,
+            3.0377,
+            4.2127,
+            3.0924,
+            4.7952,
+            4.5743,
+            3.161
+          ],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [
+            {
+              "name": "b-17.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "g-06.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "b-17.txt"
+              ],
+              "suggestion": "BR6의 16시 20분 → 16시 55분"
+            },
+            {
+              "name": "n-03.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "b-17.txt",
+                "g-06.txt"
+              ],
+              "suggestion": "16시 08분 → 16시 43분"
+            },
+            {
+              "name": "v-90.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.2249,
+          "times": [
+            2.2517,
+            2.2249,
+            2.1273,
+            2.1165,
+            2.1839,
+            3.3831,
+            3.1486
+          ],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [
+            {
+              "name": "s-09.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-48.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "s-14.txt"
+              ],
+              "suggestion": "CX7의 17도 → 19도"
+            },
+            {
+              "name": "s-52.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "s-14.txt",
+                "s-48.txt"
+              ],
+              "suggestion": "21도 → 23도"
+            },
+            {
+              "name": "s-67.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.5953,
+          "times": [
+            2.5953,
+            2.3817,
+            2.9824,
+            2.9641,
+            2.4396,
+            3.3522,
+            2.5582
+          ],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [
+            {
+              "name": "기초-68.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "8명 → 11명"
+            },
+            {
+              "name": "배포-96.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "분류-53.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "운영-09.txt",
+              "expected": "유지",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "현장-24.txt",
+              "expected": "수정",
+              "predicted": "검토",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.2248,
+          "times": [
+            4.2661,
+            3.158,
+            3.2248,
+            3.1851,
+            3.3221,
+            3.0952,
+            4.4142
+          ],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [
+            {
+              "name": "a39.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "c4.txt"
+              ],
+              "suggestion": "YM2의 12% → 10%"
+            },
+            {
+              "name": "c4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "n3.txt",
+              "expected": "수정",
+              "predicted": "유지",
+              "indirect": true,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": false,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "t1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "z6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.2531,
+          "times": [
+            3.1096,
+            4.237,
+            3.9094,
+            3.8629,
+            3.0155,
+            3.2531,
+            2.5517
+          ],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [
+            {
+              "name": "게시판.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "흰돌.txt",
+                "소나무.txt"
+              ],
+              "suggestion": "12시 40분 → 12시 55분"
+            },
+            {
+              "name": "뒷면.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "소나무.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "흰돌.txt"
+              ],
+              "suggestion": "HK8의 13시 05분 → 13시 20분"
+            },
+            {
+              "name": "출입구.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "흰돌.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.9374,
+          "times": [
+            2.4288,
+            3.5086,
+            3.5481,
+            3.4215,
+            2.7473,
+            2.4558,
+            2.9374
+          ],
+          "requests": 0
+        }
+      ]
+    },
+    "current": {
+      "summary": {
+        "known": {
+          "files": 8,
+          "matched": 8,
+          "expectedEdits": 5,
+          "edits": 5,
+          "trueEdits": 5,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 12,
+          "quotes": 12,
+          "indirect": 2,
+          "detectedIndirect": 2,
+          "groundedValues": 2,
+          "correctValues": 5,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 0.0,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 2.1416,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "D",
+            "E"
+          ],
+          "status": "측정"
+        },
+        "earlier": {
+          "files": 14,
+          "matched": 14,
+          "expectedEdits": 6,
+          "edits": 6,
+          "trueEdits": 6,
+          "missed": 0,
+          "wrong": 0,
+          "review": 1,
+          "validQuotes": 24,
+          "quotes": 24,
+          "indirect": 3,
+          "detectedIndirect": 3,
+          "groundedValues": 3,
+          "correctValues": 6,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 7.14,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 3.2082,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "F",
+            "G",
+            "H"
+          ],
+          "status": "측정"
+        },
+        "rechecked": {
+          "files": 14,
+          "matched": 14,
+          "expectedEdits": 6,
+          "edits": 6,
+          "trueEdits": 6,
+          "missed": 0,
+          "wrong": 0,
+          "review": 1,
+          "validQuotes": 23,
+          "quotes": 23,
+          "indirect": 3,
+          "detectedIndirect": 3,
+          "groundedValues": 3,
+          "correctValues": 6,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 7.14,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 4.2253,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "I",
+            "J",
+            "K"
+          ],
+          "status": "측정"
+        },
+        "followup": {
+          "files": 14,
+          "matched": 14,
+          "expectedEdits": 6,
+          "edits": 6,
+          "trueEdits": 6,
+          "missed": 0,
+          "wrong": 0,
+          "review": 1,
+          "validQuotes": 23,
+          "quotes": 23,
+          "indirect": 3,
+          "detectedIndirect": 3,
+          "groundedValues": 3,
+          "correctValues": 6,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 7.14,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 2.7908,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "L",
+            "M",
+            "N"
+          ],
+          "status": "측정"
+        },
+        "additional": {
+          "files": 15,
+          "matched": 15,
+          "expectedEdits": 7,
+          "edits": 7,
+          "trueEdits": 7,
+          "missed": 0,
+          "wrong": 0,
+          "review": 1,
+          "validQuotes": 26,
+          "quotes": 26,
+          "indirect": 4,
+          "detectedIndirect": 4,
+          "groundedValues": 4,
+          "correctValues": 7,
+          "recall": 100.0,
+          "precision": 100.0,
+          "missRate": 0.0,
+          "errorRate": 0.0,
+          "reviewRate": 6.67,
+          "quoteRate": 100.0,
+          "indirectRecall": 100.0,
+          "medianMs": 4.0539,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [
+            "O",
+            "P",
+            "Q"
+          ],
+          "status": "측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [
+            {
+              "name": "대본.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "인물설정.txt"
+              ],
+              "suggestion": "나이 차 ‘다섯 살’ → ‘두 살’로 변경하세요."
+            },
+            {
+              "name": "배경설정.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "인물설정.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "현재 시점의 순영 나이만 78세 → 75세로 변경하세요."
+            },
+            {
+              "name": "장면지시서.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "현재 시점의 주인공 나이만 78세 → 75세로 변경하세요."
+            }
+          ],
+          "ms": 1.9823,
+          "times": [
+            1.6766,
+            1.9823,
+            1.911,
+            1.7158,
+            2.0994,
+            2.8548,
+            2.4989
+          ],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [
+            {
+              "name": "K8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "N4.txt",
+                "T5.txt"
+              ],
+              "suggestion": "후속 동작의 시각을 9초 → 11초로 변경하세요."
+            },
+            {
+              "name": "N4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "T5.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "N4.txt"
+              ],
+              "suggestion": "‘Z9=6’ → ‘Z9=8’로 변경하세요."
+            },
+            {
+              "name": "X1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.3009,
+          "times": [
+            2.1101,
+            2.6592,
+            2.3009,
+            2.106,
+            2.9708,
+            2.6424,
+            2.149
+          ],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [
+            {
+              "name": "C3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "R2.txt",
+                "M7.txt"
+              ],
+              "suggestion": "09시 35분 → 10시 25분"
+            },
+            {
+              "name": "H6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "M7.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "R2.txt"
+              ],
+              "suggestion": "Q13의 10시 15분 → 11시 05분"
+            },
+            {
+              "name": "R2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.5752,
+          "times": [
+            3.0559,
+            2.3423,
+            2.3604,
+            3.1793,
+            2.3459,
+            2.5752,
+            2.8954
+          ],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [
+            {
+              "name": "B4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "D8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "J5.txt"
+              ],
+              "suggestion": "LP43의 16,000원 → 18,000원"
+            },
+            {
+              "name": "J5.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "P6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "Y9.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 4,
+              "validReferences": 4,
+              "matched": true,
+              "evidence": [
+                "J5.txt",
+                "D8.txt",
+                "P6.txt"
+              ],
+              "suggestion": "13,600원 → 15,300원"
+            }
+          ],
+          "ms": 3.2082,
+          "times": [
+            3.2082,
+            2.9246,
+            3.1191,
+            2.7821,
+            3.3342,
+            3.6727,
+            3.7441
+          ],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [
+            {
+              "name": "A8.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "W1.txt",
+                "V3.txt"
+              ],
+              "suggestion": "87도 → 93도"
+            },
+            {
+              "name": "F9.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "S2.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "V3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "W1.txt"
+              ],
+              "suggestion": "K32의 84도 → 90도"
+            },
+            {
+              "name": "W1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.399,
+          "times": [
+            4.192,
+            3.399,
+            2.8801,
+            2.9226,
+            4.0893,
+            2.7697,
+            4.7477
+          ],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [
+            {
+              "name": "문서11.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "문서12.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "문서11.txt"
+              ],
+              "suggestion": "RD81의 14시 30분 → 15시 10분"
+            },
+            {
+              "name": "문서13.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "문서11.txt",
+                "문서12.txt"
+              ],
+              "suggestion": "14시 05분 → 14시 45분"
+            },
+            {
+              "name": "문서14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 3.5739,
+          "times": [
+            3.283,
+            2.7187,
+            3.2739,
+            3.7234,
+            3.7086,
+            3.5739,
+            3.8223
+          ],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [
+            {
+              "name": "기록41.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "6명 → 8명"
+            },
+            {
+              "name": "기록42.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "기록41.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "기록43.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "기록41.txt",
+                "기록42.txt"
+              ],
+              "suggestion": "열두 벌 → 열여섯 벌"
+            },
+            {
+              "name": "기록44.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "기록45.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 4.2253,
+          "times": [
+            3.8876,
+            6.9716,
+            4.4198,
+            4.2434,
+            4.0276,
+            4.2253,
+            3.9754
+          ],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [
+            {
+              "name": "a1.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "45분 → 55분"
+            },
+            {
+              "name": "b8.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "a1.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "c3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "a1.txt",
+                "b8.txt"
+              ],
+              "suggestion": "75분 → 85분"
+            },
+            {
+              "name": "d7.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "e2.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 4.7429,
+          "times": [
+            4.6206,
+            4.8006,
+            4.6606,
+            4.2354,
+            5.8635,
+            5.7137,
+            4.7429
+          ],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [
+            {
+              "name": "note-02.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-18.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "note-24.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "note-61.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "note-61.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "14명 → 18명"
+            },
+            {
+              "name": "note-95.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "note-61.txt",
+                "note-24.txt"
+              ],
+              "suggestion": "31장 → 39장"
+            }
+          ],
+          "ms": 4.8576,
+          "times": [
+            12.6278,
+            4.8576,
+            4.6159,
+            4.9218,
+            5.3414,
+            4.8145,
+            4.5972
+          ],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [
+            {
+              "name": "b-17.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "g-06.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "b-17.txt"
+              ],
+              "suggestion": "BR6의 16시 20분 → 16시 55분"
+            },
+            {
+              "name": "n-03.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "b-17.txt",
+                "g-06.txt"
+              ],
+              "suggestion": "16시 08분 → 16시 43분"
+            },
+            {
+              "name": "v-90.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.4755,
+          "times": [
+            2.4755,
+            2.4307,
+            2.3987,
+            2.3963,
+            2.5055,
+            2.6344,
+            2.5242
+          ],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [
+            {
+              "name": "s-09.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-14.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "s-48.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "s-14.txt"
+              ],
+              "suggestion": "CX7의 17도 → 19도"
+            },
+            {
+              "name": "s-52.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "s-14.txt",
+                "s-48.txt"
+              ],
+              "suggestion": "21도 → 23도"
+            },
+            {
+              "name": "s-67.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.7908,
+          "times": [
+            5.5235,
+            2.9535,
+            2.7908,
+            2.7212,
+            2.764,
+            2.6114,
+            3.1961
+          ],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [
+            {
+              "name": "기초-68.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": "8명 → 11명"
+            },
+            {
+              "name": "배포-96.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "기초-68.txt",
+                "분류-53.txt"
+              ],
+              "suggestion": "29장 → 38장"
+            },
+            {
+              "name": "분류-53.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "기초-68.txt"
+              ],
+              "suggestion": ""
+            },
+            {
+              "name": "운영-09.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "현장-24.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "기초-68.txt"
+              ],
+              "suggestion": "8개 → 11개"
+            }
+          ],
+          "ms": 5.2321,
+          "times": [
+            12.432,
+            5.0269,
+            4.7108,
+            5.2531,
+            5.6672,
+            4.8817,
+            5.2321
+          ],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [
+            {
+              "name": "a39.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "c4.txt"
+              ],
+              "suggestion": "YM2의 12% → 10%"
+            },
+            {
+              "name": "c4.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "n3.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 4,
+              "validReferences": 4,
+              "matched": true,
+              "evidence": [
+                "c4.txt",
+                "a39.txt",
+                "t1.txt"
+              ],
+              "suggestion": "17,100원 → 17,500원"
+            },
+            {
+              "name": "t1.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "z6.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 4.0539,
+          "times": [
+            6.8389,
+            5.049,
+            5.5337,
+            4.0539,
+            3.9838,
+            4.0198,
+            3.8993
+          ],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [
+            {
+              "name": "게시판.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": true,
+              "correctValue": true,
+              "referenceCount": 3,
+              "validReferences": 3,
+              "matched": true,
+              "evidence": [
+                "흰돌.txt",
+                "소나무.txt"
+              ],
+              "suggestion": "12시 40분 → 12시 55분"
+            },
+            {
+              "name": "뒷면.txt",
+              "expected": "검토",
+              "predicted": "검토",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "소나무.txt",
+              "expected": "수정",
+              "predicted": "수정",
+              "indirect": false,
+              "correctValue": true,
+              "referenceCount": 2,
+              "validReferences": 2,
+              "matched": true,
+              "evidence": [
+                "흰돌.txt"
+              ],
+              "suggestion": "HK8의 13시 05분 → 13시 20분"
+            },
+            {
+              "name": "출입구.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            },
+            {
+              "name": "흰돌.txt",
+              "expected": "유지",
+              "predicted": "유지",
+              "indirect": false,
+              "correctValue": false,
+              "referenceCount": 1,
+              "validReferences": 1,
+              "matched": true,
+              "evidence": [],
+              "suggestion": ""
+            }
+          ],
+          "ms": 2.9596,
+          "times": [
+            2.7399,
+            2.8148,
+            2.9596,
+            2.8544,
+            2.9971,
+            3.6955,
+            3.9212
+          ],
+          "requests": 0
+        }
+      ]
+    },
+    "codex": {
+      "summary": {
+        "known": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "earlier": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "rechecked": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "followup": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "additional": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        }
+      ]
+    },
+    "claude": {
+      "summary": {
+        "known": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "earlier": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "rechecked": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "followup": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "additional": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "known": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "earlier": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "rechecked": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "followup": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        },
+        "additional": {
+          "files": 0,
+          "matched": 0,
+          "expectedEdits": 0,
+          "edits": 0,
+          "trueEdits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "review": 0,
+          "validQuotes": 0,
+          "quotes": 0,
+          "indirect": 0,
+          "detectedIndirect": 0,
+          "groundedValues": 0,
+          "correctValues": 0,
+          "recall": null,
+          "precision": null,
+          "missRate": null,
+          "errorRate": null,
+          "reviewRate": null,
+          "quoteRate": null,
+          "indirectRecall": null,
+          "medianMs": null,
+          "requests": 0,
+          "inheritedRequests": 0,
+          "casesMeasured": [],
+          "status": "미측정"
+        }
+      },
+      "detail": [
+        {
+          "group": "D",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "E",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "F",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "G",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "H",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "I",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "J",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "K",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "L",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "M",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "N",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "O",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "P",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        },
+        {
+          "group": "Q",
+          "decisions": [],
+          "ms": null,
+          "times": [],
+          "requests": 0
+        }
+      ]
+    }
+  }
+}

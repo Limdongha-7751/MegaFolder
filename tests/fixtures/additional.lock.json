@@ -1,0 +1,7 @@
+{
+  "locked": "2026-12-31T02:36:11+09:00",
+  "sha256": {
+    "tests/fixtures/additional.answers.json": "539d7ac40a838716d23281abd847a00057ae53674cf0ea7a55fd5e006bb72f14",
+    "tests/fixtures/additional.inputs.json": "83bc4e22dc4b1657d6bc4876ba9774b3d7d22072355fe13ba1d771b5c568e5ee"
+  }
+}

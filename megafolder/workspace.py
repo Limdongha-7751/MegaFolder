@@ -7,7 +7,7 @@ import threading
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import contracts, reading, scoped
+from . import contracts, reading, reserve
 from .safety import (BASE, MAX_BATCH, MAX_FILE, MAX_FILES, SOURCES, Problem, digest, dumps,
                      filename, local_dir, now, require, risk, strict_json, string, uid)
 
@@ -43,9 +43,9 @@ def preview_example(group, variant):
     files = [dict(e, id=uid(), versionId=uid(), projectId=pid) for e in entries]
     names = {d["id"]: d["name"] for d in files}
     scope = contracts.make_request("discovery", pid, files, live=False)
-    links = contracts.verify("discovery", scope, contracts.envelope(scope, "discovery", scoped.discover(files)), files)
+    links = contracts.verify("discovery", scope, contracts.envelope(scope, "discovery", reserve.discover(files)), files)
     scope = contracts.make_request("impact", pid, files, change=change, links=links, live=False)
-    rows = scoped.impact(files, change, links)
+    rows = reserve.impact(files, change, links)
     checked = contracts.verify("impact", scope, contracts.envelope(scope, "impact", rows), files)
     return {"source": "local", "change": change, "links": len(links),
             "rows": [{**{k: r[k] for k in ("state", "reason", "quote", "suggestion", "question")},
@@ -151,13 +151,13 @@ def local_scan(db, p):
     hit = one(db, """SELECT result FROM results WHERE project=? AND origin='local' AND phase='discovery'
                      AND basis=? AND policy=? ORDER BY seq DESC LIMIT 1""",
               (p["id"], identity, contracts.policy_digest()), needed=False)
-    links = strict_json(hit["result"]) if hit else scoped.discover(files)
+    links = strict_json(hit["result"]) if hit else reserve.discover(files)
     checked = contracts.verify("discovery", request, contracts.envelope(request, "discovery", links), files)
     record(db, p, "local", "discovery", identity, checked)
     if change := approved_change(db, p["id"]):
         merged = merge_votes(db, p, identity, checked)
         scope = contracts.make_request("impact", p["id"], files, change=change, links=merged, live=False)
-        rows = scoped.impact(files, change, merged)
+        rows = reserve.impact(files, change, merged)
         checked = contracts.verify("impact", scope, contracts.envelope(scope, "impact", rows), files)
         record(db, p, "local", "impact", identity, checked)
 

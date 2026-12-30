@@ -118,6 +118,30 @@ test_spelled_out_age_must_agree_with_local_value (test_replacements.TargetChecks
 test_spelled_out_input_has_a_numeric_value (test_replacements.TargetChecks.test_spelled_out_input_has_a_numeric_value) ... ok
 test_two_explicit_targets_are_ambiguous (test_replacements.TargetChecks.test_two_explicit_targets_are_ambiguous) ... ok
 test_unchanged_id_and_a_quote (test_replacements.TargetChecks.test_unchanged_id_and_a_quote) ... ok
+test_confirmed_project_and_user_rejection (test_reserve.InWorkspace.test_confirmed_project_and_user_rejection) ... ok
+test_already_changed_is_not_incremented_again (test_reserve.SharedReserve.test_already_changed_is_not_incremented_again) ... ok
+test_already_changed_source_catches_stale_total (test_reserve.SharedReserve.test_already_changed_source_catches_stale_total) ... ok
+test_ambiguous_rule_even_when_values_fit (test_reserve.SharedReserve.test_ambiguous_rule_even_when_values_fit) ... ok
+test_correctly_grouped_input_preserves_separator (test_reserve.SharedReserve.test_correctly_grouped_input_preserves_separator) ... ok
+test_damaged_original_total_is_review (test_reserve.SharedReserve.test_damaged_original_total_is_review) ... ok
+test_explicit_counters_and_elliptical_stock (test_reserve.SharedReserve.test_explicit_counters_and_elliptical_stock) ... ok
+test_fixed_unrelated_and_nonparticipation (test_reserve.SharedReserve.test_fixed_unrelated_and_nonparticipation) ... ok
+test_grouped_digits_never_match_the_suffix_of_a_larger_total (test_reserve.SharedReserve.test_grouped_digits_never_match_the_suffix_of_a_larger_total) ... ok
+test_hypothesis_old_version_negative_or_per_group_not_shared (test_reserve.SharedReserve.test_hypothesis_old_version_negative_or_per_group_not_shared) ... ok
+test_invalid_rates_are_not_partially_applied (test_reserve.SharedReserve.test_invalid_rates_are_not_partially_applied) ... ok
+test_limit_to_a_single_change (test_reserve.SharedReserve.test_limit_to_a_single_change) ... ok
+test_missing_edge_or_uncertain_is_not_assumed (test_reserve.SharedReserve.test_missing_edge_or_uncertain_is_not_assumed) ... ok
+test_missing_rate_rule_or_source (test_reserve.SharedReserve.test_missing_rate_rule_or_source) ... ok
+test_no_group_no_implicit_selection (test_reserve.SharedReserve.test_no_group_no_implicit_selection) ... ok
+test_no_unrelated_inference_from_a_conflicting_clause (test_reserve.SharedReserve.test_no_unrelated_inference_from_a_conflicting_clause) ... ok
+test_other_group_same_title_not_a_positive (test_reserve.SharedReserve.test_other_group_same_title_not_a_positive) ... ok
+test_other_persons_or_other_items_never_mixed (test_reserve.SharedReserve.test_other_persons_or_other_items_never_mixed) ... ok
+test_per_person_share_not_extra_on_top_of_existing_reserve (test_reserve.SharedReserve.test_per_person_share_not_extra_on_top_of_existing_reserve) ... ok
+test_plain_earlier_rates_reject_a_partial_number (test_reserve.SharedReserve.test_plain_earlier_rates_reject_a_partial_number) ... ok
+test_reject_either_edge_or_the_destination (test_reserve.SharedReserve.test_reject_either_edge_or_the_destination) ... ok
+test_same_group_across_ordinal_spellings (test_reserve.SharedReserve.test_same_group_across_ordinal_spellings) ... ok
+test_two_roots_do_not_borrow_each_others_amounts (test_reserve.SharedReserve.test_two_roots_do_not_borrow_each_others_amounts) ... ok
+test_value_path_exact_quotes_and_file_order (test_reserve.SharedReserve.test_value_path_exact_quotes_and_file_order) ... ok
 test_current_database_uses_verified_chain_and_accepts_rejection (test_scoped.ConfirmedInWorkspace.test_current_database_uses_verified_chain_and_accepts_rejection) ... ok
 test_conflicting_owner_with_no_separation_is_not_edited (test_scoped.Scoped.test_conflicting_owner_with_no_separation_is_not_edited) ... ok
 test_multi_owner_same_stage_and_variable_durations (test_scoped.Scoped.test_multi_owner_same_stage_and_variable_durations) ... ok
@@ -148,6 +172,27 @@ test_offset (test_semantic.Cue.test_offset) ... ok
 test_rejected_edge (test_semantic.Cue.test_rejected_edge) ... ok
 test_requested (test_semantic.Cue.test_requested) ... ok
 test_swap_mapping (test_semantic.Cue.test_swap_mapping) ... ok
+test_group_number_before_the_rule_is_not_a_quantity (test_settlement.Cohorts.test_group_number_before_the_rule_is_not_a_quantity) ... ok
+test_individual_rules_inside_the_document (test_settlement.Cohorts.test_individual_rules_inside_the_document) ... ok
+test_one_per_person_is_not_input_for_different_item (test_settlement.Cohorts.test_one_per_person_is_not_input_for_different_item) ... ok
+test_preserve_explicit_historical_attendance_only (test_settlement.Cohorts.test_preserve_explicit_historical_attendance_only) ... ok
+test_single_document_cannot_add_undeclared_reserve (test_settlement.Cohorts.test_single_document_cannot_add_undeclared_reserve) ... ok
+test_within_document_rejected_evidence (test_settlement.Cohorts.test_within_document_rejected_evidence) ... ok
+test_saved_receipt_opinion_and_veto (test_settlement.FeeInWorkspace.test_saved_receipt_opinion_and_veto) ... ok
+test_commission_then_fixed_deduction (test_settlement.Settlement.test_commission_then_fixed_deduction) ... ok
+test_evidence_chain_respects_manual_rejections (test_settlement.Settlement.test_evidence_chain_respects_manual_rejections) ... ok
+test_homonym_amounts_do_not_mean_shared_terms (test_settlement.Settlement.test_homonym_amounts_do_not_mean_shared_terms) ... ok
+test_missing_schedule_or_rate_source (test_settlement.Settlement.test_missing_schedule_or_rate_source) ... ok
+test_mistyped_original_is_reviewed (test_settlement.Settlement.test_mistyped_original_is_reviewed) ... ok
+test_mixed_fees_negative_and_exceptions_do_not_trigger (test_settlement.Settlement.test_mixed_fees_negative_and_exceptions_do_not_trigger) ... ok
+test_more_than_one_change_needs_review (test_settlement.Settlement.test_more_than_one_change_needs_review) ... ok
+test_no_deduction_twice (test_settlement.Settlement.test_no_deduction_twice) ... ok
+test_no_other_currency_guess_or_disguised_negative (test_settlement.Settlement.test_no_other_currency_guess_or_disguised_negative) ... ok
+test_no_rounding_policy_invention (test_settlement.Settlement.test_no_rounding_policy_invention) ... ok
+test_no_user_approval_for_uncertain_link (test_settlement.Settlement.test_no_user_approval_for_uncertain_link) ... ok
+test_order_is_not_assumed (test_settlement.Settlement.test_order_is_not_assumed) ... ok
+test_shared_prefix_cannot_bind_another_store (test_settlement.Settlement.test_shared_prefix_cannot_bind_another_store) ... ok
+test_two_eligible_fixed_deductions_block_edit (test_settlement.Settlement.test_two_eligible_fixed_deductions_block_edit) ... ok
 test_calculation_and_edges (test_trials.Trials.test_calculation_and_edges) ... ok
 test_expired_permission_not_restored (test_trials.Trials.test_expired_permission_not_restored) ... ok
 test_fail_closed (test_trials.Trials.test_fail_closed) ... ok
@@ -184,6 +229,6 @@ test_windows_bad_paths (test_workspace.Storage.test_windows_bad_paths) ... ok
 test_without_external_credentials_or_execution (test_workspace.Storage.test_without_external_credentials_or_execution) ... ok
 
 ----------------------------------------------------------------------
-Ran 184 tests in 22.830s
+Ran 229 tests in 23.466s
 
 OK

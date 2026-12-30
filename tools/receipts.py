@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sqlite3
+from megafolder import __version__
 from megafolder.safety import BASE, MESSAGES, Problem, local_dir, strict_json
 from megafolder.trials import CASES, compare_trial, saved_trials, trial_inputs
 from tools.transfer import FIX, score, summarize, verify_seals
@@ -21,7 +22,7 @@ def describe(db_path):
                 "다른 폴더에서 이미 실행한 실험은 다시 보내지 마세요."]
     records=saved_trials(local_dir(db_path))
     gold=strict_json((FIX/"transfer.json").read_bytes())
-    report=["MegaFolder AI 1.1 · 독립 실험 결과", "",
+    report=[f"MegaFolder AI {__version__} · 독립 실험 결과", "",
             "이 명령은 기존 기록만 읽습니다. 새 모델 요청은 0회입니다.",
             "요청은 CLI 실행 직전의 시도 횟수입니다. 실제 전송 도달이나 과금 단위를 보장하지 않습니다.",
             "백분율과 유료 차감 여부는 본인이 확인한 값이며 사업자 청구 내역을 조회하지 않습니다.",""]
