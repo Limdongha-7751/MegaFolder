@@ -84,6 +84,20 @@ def percentage(value, positive=False):
 
 
 
+def _recheck_receipt(item, files, change):
+    """Derive every displayed validation from the original, without editing a stored receipt."""
+    scope = strict_json(item["scope"])
+    original = item["payload"]
+    if isinstance(original, str):
+        original = strict_json(original)
+    expected = dict(requestId=item["id"], projectId=files[0]["projectId"], change=change,
+                    versions=contracts.versions(files),
+                    files=[{k:f[k] for k in ("id","versionId","name","text")} for f in files])
+    contracts.fail_if(scope != expected, "현재 원문과 요청 범위가 다릅니다.")
+    raw = original["original"]
+    return {"original":raw, "validated":validate(scope,raw,files)}
+
+
 def compare_trial(group, history):
     """Compare immutable, current trial receipts. Never ask a provider to see another's output."""
     from . import scoped
@@ -100,14 +114,9 @@ def compare_trial(group, history):
             or item["revision"]!=revision() or item["fingerprint"]!=fingerprint(files,change)):
             continue
         try:
-            receipt = item["payload"]
-            if isinstance(receipt,str):
-                receipt = strict_json(receipt)
+            receipt = _recheck_receipt(item, files, change)
             response = receipt["original"]
-            req = strict_json(item["scope"])
-            contracts.fail_if(req["change"]!=change or req["requestId"]!=item["id"],"다른 요청입니다.")
-            verified = validate(req,response,files)
-            independent = inspect_impact(verified,response["relations"],local,change)
+            independent = inspect_impact(receipt["validated"],response["relations"],local,change)
         except (Problem,ValueError,KeyError,TypeError):
             continue
         t = item["tool"]
@@ -180,8 +189,20 @@ class TrialBook:
             row["current"] = (row["fingerprint"] == cases[row["scenario"]]["fingerprint"]
                               and row["revision"] == revision())
             row["fresh"] = self.fresh.get(row["id"],0) > time.monotonic()
-            if row["payload"]:
-                row["payload"] = strict_json(row["payload"])
+            if row["state"] == "verified":
+                try:
+                    if not row["current"] or not row["received"] or not row["requests"]:
+                        raise Problem("stale")
+                    case = cases[row["scenario"]]
+                    row["payload"] = _recheck_receipt(row, case["files"], case["change"])
+                except (Problem, ValueError, KeyError, TypeError):
+                    row.update(state="failed", payload=None, issue="저장된 기록을 현재 기준으로 확인하지 못했습니다.",
+                               code="evidence_validation_failed" if row["current"] else "stale")
+            else:
+                row["payload"] = None
+            # A recording never exposes stale or untrusted request text.
+            if not row["payload"]:
+                row["scope"] = "{}"
         for group in CASES:
             cases[group]["comparison"]=compare_trial(group,rows)
             if archive is not None:

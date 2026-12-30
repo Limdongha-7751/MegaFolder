@@ -98,6 +98,26 @@ test_modified_file_cannot_reuse_previous_verdict (test_integration11.QueueBounda
 test_secondary_has_no_primary_answer_and_ui_retains_both (test_integration11.QueueBoundary.test_secondary_has_no_primary_answer_and_ui_retains_both) ... ok
 test_undelivered_reply_not_replayed_on_resume (test_integration11.QueueBoundary.test_undelivered_reply_not_replayed_on_resume) ... ok
 test_unrelated_selected_document_in_scope (test_integration11.QueueBoundary.test_unrelated_selected_document_in_scope) ... ok
+test_no_showing_or_replaying_a_stale_payload (test_replacements.ReceiptChecks.test_no_showing_or_replaying_a_stale_payload) ... ok
+test_recheck_retains_raw_and_does_not_write_or_send_again (test_replacements.ReceiptChecks.test_recheck_retains_raw_and_does_not_write_or_send_again) ... ok
+test_recording_rejects_out_of_scope_metadata (test_replacements.ReceiptChecks.test_recording_rejects_out_of_scope_metadata) ... ok
+test_compare_entire_clock_not_only_minutes (test_replacements.TargetChecks.test_compare_entire_clock_not_only_minutes) ... ok
+test_conditional_review_can_see_a_spelled_out_mismatch (test_replacements.TargetChecks.test_conditional_review_can_see_a_spelled_out_mismatch) ... ok
+test_correct_calculation_but_wrong_proposal (test_replacements.TargetChecks.test_correct_calculation_but_wrong_proposal) ... ok
+test_distractor_cannot_hide_a_wrong_value (test_replacements.TargetChecks.test_distractor_cannot_hide_a_wrong_value) ... ok
+test_identifiers_cannot_substitute_for_a_quantity (test_replacements.TargetChecks.test_identifiers_cannot_substitute_for_a_quantity) ... ok
+test_korean_equivalent_decimal_target (test_replacements.TargetChecks.test_korean_equivalent_decimal_target) ... ok
+test_missing_calculated_value_or_unclear_target (test_replacements.TargetChecks.test_missing_calculated_value_or_unclear_target) ... ok
+test_money_and_thousands_separator (test_replacements.TargetChecks.test_money_and_thousands_separator) ... ok
+test_multiple_steps_require_last_value_not_an_intermediate_one (test_replacements.TargetChecks.test_multiple_steps_require_last_value_not_an_intermediate_one) ... ok
+test_number_in_later_explanation_is_not_the_edit (test_replacements.TargetChecks.test_number_in_later_explanation_is_not_the_edit) ... ok
+test_other_fixed_person_in_entire_replacement (test_replacements.TargetChecks.test_other_fixed_person_in_entire_replacement) ... ok
+test_same_number_different_entry (test_replacements.TargetChecks.test_same_number_different_entry) ... ok
+test_same_number_different_unit (test_replacements.TargetChecks.test_same_number_different_unit) ... ok
+test_spelled_out_age_must_agree_with_local_value (test_replacements.TargetChecks.test_spelled_out_age_must_agree_with_local_value) ... ok
+test_spelled_out_input_has_a_numeric_value (test_replacements.TargetChecks.test_spelled_out_input_has_a_numeric_value) ... ok
+test_two_explicit_targets_are_ambiguous (test_replacements.TargetChecks.test_two_explicit_targets_are_ambiguous) ... ok
+test_unchanged_id_and_a_quote (test_replacements.TargetChecks.test_unchanged_id_and_a_quote) ... ok
 test_current_database_uses_verified_chain_and_accepts_rejection (test_scoped.ConfirmedInWorkspace.test_current_database_uses_verified_chain_and_accepts_rejection) ... ok
 test_conflicting_owner_with_no_separation_is_not_edited (test_scoped.Scoped.test_conflicting_owner_with_no_separation_is_not_edited) ... ok
 test_multi_owner_same_stage_and_variable_durations (test_scoped.Scoped.test_multi_owner_same_stage_and_variable_durations) ... ok
@@ -164,6 +184,6 @@ test_windows_bad_paths (test_workspace.Storage.test_windows_bad_paths) ... ok
 test_without_external_credentials_or_execution (test_workspace.Storage.test_without_external_credentials_or_execution) ... ok
 
 ----------------------------------------------------------------------
-Ran 164 tests in 22.961s
+Ran 184 tests in 22.830s
 
 OK
