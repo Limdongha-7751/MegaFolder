@@ -5,8 +5,8 @@ import threading
 import time
 
 from MegaFolder_Check import smoke
-from . import cli, contracts
-from .safety import Problem, now, require, risk
+from . import cli, contracts, graph, postcheck
+from .safety import Problem, now, require, risk, digest, dumps, strict_json
 from .workspace import (INBOX, approved_change, basis, last, log, many, merge_votes,
                         one, project, record, visible)
 
@@ -108,6 +108,9 @@ class Bridge:
         attest(attestations)
         with self.ws.db(False) as db:
             project(db, pid)
+            # v1.1 applications use the persistent, once-only independent trial route.
+            require(not one(db,"SELECT 1 FROM sqlite_master WHERE type='table' AND name='trials'",
+                            needed=False),code="verification_required")
         with self.lock:
             self._expire()
             require(self.probes.get(tool, {}).get("status") == "preflight_only", code="account_blocked")
@@ -200,6 +203,12 @@ class Bridge:
                 return
             if not explicit and job["state"] in ("failed", "limit"):
                 return
+            if job["requests"] and job["state"] in ("failed","limit","waiting"):
+                # Delivery of a previous CLI attempt is uncertain. Only completed phases can be reused.
+                answered = one(db, "SELECT count(*) AS n FROM model_receipts WHERE job=? AND cache=0",
+                               (job["id"],))["n"]
+                if answered < job["requests"]:
+                    return
             files = visible(db, pid, live=True)
             try:
                 with self.lock:
@@ -224,6 +233,26 @@ class Bridge:
         permit = self._check(pid, tool, files, choices)
         request = contracts.make_request(kind, pid, files, change=change, links=links, choices=choices)
         payload = contracts.prompt(kind, request)
+        # This key never crosses the provider boundary. Results cannot migrate between jobs
+        # with different documents, permissions, decisions, versions, CLI or prompt rules.
+        policy = contracts.policy_digest()
+        identity = digest(dumps([pid, tool, kind, permit.version, policy, basis(files), change,
+                                 {k:v for k,v in request.items() if k!="requestId"}]))
+        with self.ws.db() as db:
+            project(db, pid, p["rev"])
+            fresh = visible(db, pid, live=True)
+            from .trials import already_tested
+            require(not already_tested(db,tool,files,change),code="duplicate_trial")
+            require(basis(fresh) == basis(files), code="stale")
+            hit = one(db, "SELECT * FROM model_cache WHERE id=? AND project=?", (identity,pid), needed=False)
+            if hit:
+                require(self._check(pid, tool, fresh, choices) == permit, code="billing_unverified")
+                saved = strict_json(hit["result"])
+                checked = contracts.verify(kind, request, contracts.envelope(request,kind,saved), fresh)
+                db.execute("""INSERT INTO model_receipts(job,tool,phase,cache,generated,recorded)
+                              VALUES(?,?,?,1,?,?)""",(job_id,tool,kind,hit["generated"],now()))
+                log(db,pid,"검증한 동일 입력 재사용",note=tool+" · "+kind)
+                return checked
         self._update(job_id, state="running", phase=kind)
 
         def start():
@@ -239,10 +268,17 @@ class Bridge:
             require(self._check(pid, tool, files, choices) == permit, code="billing_unverified")
             result = cli.invoke(tool, pid, self.root, permit, payload, contracts.schema(kind), start)
         self._update(job_id, state="validating")
-        with self.ws.db(False) as db:
+        with self.ws.db() as db:
             project(db, pid, p["rev"])
             require(self._check(pid, tool, files, choices) == permit, code="billing_unverified")
-            return contracts.verify(kind, request, result, visible(db, pid, live=True))
+            require(policy == contracts.policy_digest(), code="stale")
+            checked = contracts.verify(kind, request, result, visible(db, pid, live=True))
+            stamp = now()
+            db.execute("""INSERT OR IGNORE INTO model_cache VALUES(?,?,?,?,?,?)""",
+                       (identity,pid,tool,kind,dumps(checked),stamp))
+            db.execute("""INSERT INTO model_receipts(job,tool,phase,cache,generated,recorded)
+                          VALUES(?,?,?,0,?,?)""",(job_id,tool,kind,stamp,stamp))
+            return checked
 
     def _work(self, p, job_id, choices):
         pid, start = p["id"], time.monotonic()
@@ -256,41 +292,57 @@ class Bridge:
                 change = approved_change(db, pid)
                 require(choices == self._choices(db, pid, {x["id"] for x in choices}), code="stale")
             phases = ["classify"] if pid == INBOX else (["discovery", "impact"] if change else ["discovery"])
-            links = []
+            links, primary_links, secondary_links = [], [], []
             needs_review = False
             for kind in phases:
-                # An exact verified discovery result may survive a relation decision.
                 with self.ws.db(False) as db:
                     seq, saved = last(db, p, "ai", kind)
-                if seq and kind == "discovery":
-                    with self.ws.db(False) as db:
-                        links = merge_votes(db, p, basis(files), saved, "ai")
-                    needs_review |= ambiguous(kind, links)
-                    continue
-                rows = self._execute(p, job_id, primary, kind, files, choices, change, links)
-                if primary == "codex" and fallback and ambiguous(kind, rows):
+                    local = last(db, p, "local", kind)[1]
+                    if seq and kind=="discovery":
+                        links = merge_votes(db,p,basis(files),saved,"ai")
+                        primary_links = [l for l in links if l.get("origin")=="user" or
+                                         l.get("opinions",{}).get(primary,True)]
+                        needs_review |= ambiguous(kind, links)
+                        continue
+                raw = self._execute(p, job_id, primary, kind, files, choices, change, primary_links)
+                rows = postcheck.inspect_impact(raw,links,local,change) if kind=="impact" else raw
+                other = None
+                if (primary=="codex" and fallback and
+                        postcheck.needs_second(kind,raw,rows,links,local)):
                     with self.lock:
-                        secondary = self.permits.get((pid, "claude"))
+                        secondary = self.permits.get((pid,"claude"))
                     if secondary and secondary.expires > time.monotonic():
                         try:
-                            other = self._execute(p, job_id, "claude", kind, files, choices, change, links)
+                            # A second reader sees only the same source scope and change.
+                            # No first-provider opinions, quotes, labels or proposed edges.
+                            other = self._execute(p,job_id,"claude",kind,files,choices,change,[])
                         except Problem as exc:
-                            if exc.code in ("stale", "interrupted", "network_restricted"):
+                            if exc.code in ("stale","interrupted","network_restricted"):
                                 raise
                             self._pause_provider("claude")
                             partial = exc.code
                             fallback = False
                         else:
-                            rows = contracts.compare(kind, rows, other)
-                needs_review |= ambiguous(kind, rows)
+                            if kind=="impact":
+                                independent_links = secondary_links or graph.discover(files)
+                                other_checked = postcheck.inspect_impact(other,independent_links,local,change)
+                                rows = postcheck.consolidate(raw,rows,other,other_checked)
+                            else:
+                                rows = contracts.compare(kind,raw,other)
+                needs_review |= ambiguous(kind,rows)
                 with self.ws.db() as db:
-                    project(db, pid, p["rev"])
+                    project(db,pid,p["rev"])
                     require(policy == contracts.policy_digest(), code="stale")
-                    require(basis(files) == basis(visible(db, pid, live=True)), code="stale")
-                    record(db, p, "ai", kind, basis(files), rows)
-                    if kind == "discovery":
-                        links = merge_votes(db, p, basis(files), rows, "ai")
-                    log(db, pid, "AI 근거 검증 완료", note=kind)
+                    require(basis(files) == basis(visible(db,pid,live=True)), code="stale")
+                    record(db,p,primary,kind,basis(files),raw)
+                    if other is not None:
+                        record(db,p,"claude",kind,basis(files),other)
+                    record(db,p,"ai",kind,basis(files),rows)
+                    if kind=="discovery":
+                        links = merge_votes(db,p,basis(files),rows,"ai")
+                        primary_links = merge_votes(db,p,basis(files),raw,"ai")
+                        secondary_links = other or []
+                    log(db,pid,"AI 근거 검증 완료",note=kind)
             self._update(job_id, state="review" if needs_review or partial else "complete", code=partial,
                          validation="primary_only" if partial else "passed")
         except Problem as exc:

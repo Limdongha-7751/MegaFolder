@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 연결 확인 · MegaFolder AI</title>
+  <link rel="icon" href="/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/trials.css">
+  <script src="/trials.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/brand.svg" width="32" height="32" alt="">MegaFolder AI</a>
+    <a href="/" class="return">작업 공간으로 <span aria-hidden="true">→</span></a>
+  </header>
+  <main>
+    <section class="heading">
+      <div>
+        <span class="kicker">AI 연결 관리</span>
+        <h1>원문으로 확인하는 AI 분석</h1>
+        <p>개인 구독의 포함량으로 가상 파일 네 개를 분석합니다.<br>계정 점검은 모델을 호출하지 않습니다.</p>
+      </div>
+      <button id="probe" type="button">설치·로그인 점검</button>
+    </section>
+    <div id="alert" role="alert" hidden></div>
+    <div id="workspace" aria-busy="true"><p>이 기기의 기록을 확인하고 있습니다.</p></div>
+    <footer>분석 기록은 이 기기에 저장됩니다. 비밀번호, 이메일, 인증 키를 입력하지 마세요.</footer>
+  </main>
+</body>
+</html>

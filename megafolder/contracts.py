@@ -24,7 +24,7 @@ def _file_digest(path, mtime_ns, size):
 def policy_digest():
     code = BASE / "megafolder"
     sources = [code / (m + ".py") for m in
-               ("amounts", "contracts", "engine", "graph", "reading", "safety", "cli", "bridge", "workspace")]
+               ("amounts", "contracts", "meaning", "units", "scoped", "postcheck", "trials", "engine", "graph", "reading", "safety", "cli", "bridge", "workspace")]
     sources += sorted(f for f in PROMPTS.iterdir() if f.suffix in (".txt", ".json"))
     return digest(dumps([(f.name, _file_digest(f, s.st_mtime_ns, s.st_size))
                          for f in sources for s in (f.stat(),)]))

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="air" x1="0" y1="0" x2="1" y2=".3">
+      <stop stop-color="#f5e9d4"/><stop offset=".21" stop-color="#ffe1c5"/><stop offset=".43" stop-color="#f6d5ff"/>
+      <stop offset=".68" stop-color="#b9b9f9"/><stop offset="1" stop-color="#665efd"/>
+    </linearGradient>
+    <linearGradient id="peach" x1="0" y1="1" x2=".88" y2=".2">
+      <stop stop-color="#fff1cd"/><stop offset=".64" stop-color="#ffab68"/><stop offset="1" stop-color="#ff8167"/>
+    </linearGradient>
+    <linearGradient id="bloom" x1="0" y1="1" x2=".8" y2=".08">
+      <stop stop-color="#533afd"/><stop offset=".56" stop-color="#f96bee"/><stop offset="1" stop-color="#ea2261"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".42" y1="0" x2=".08" y2=".9">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".64" stop-color="#fff" stop-opacity=".86"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="mist" x="-40%" width="180%" y="-90%" height="280%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="65 52"/>
+    </filter>
+    <filter id="ribbon" x="-40%" width="180%" y="-100%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="35 26"/>
+    </filter>
+  </defs>
+  <path fill="url(#air)" d="M0 0H1600V500H0Z"/>
+  <g filter="url(#mist)">
+    <path fill="url(#peach)" d="M-200 230C74 128 371 210 623 56Q733-18 890-142H-200Z"/>
+    <path fill="#ffdaae" d="M-120 140Q270-26 530-77C380 100 143 88 64 292Z"/>
+    <path fill="#ffe9d5" d="M70 245C330 46 709 234 962-45C1030 259 682 164 548 340L300 416Z"/>
+    <path fill="url(#bloom)" d="M678-100H1736V164Q1478 226 1304 103C1058-74 874 208 678-100Z"/>
+    <path fill="#533afd" d="M542 418C698 176 1092 432 1310-33L1313-140H1434C1538 180 1312 371 1116 565H520Z"/>
+    <path fill="#b9b9f9" d="M320 210C580 214 648 160 812 107Q940 68 1117 82Q890 155 872 253T345 392Z"/>
+    <path fill="#ea2261" d="M1300 433C1555 225 1570 149 1502-110H1750V592L1105 628Z"/>
+  </g>
+  <g filter="url(#ribbon)">
+    <path fill="#ffab68" opacity=".92" d="M347 68Q596 74 718-93L827-83Q648 112 347 68Z"/>
+    <path fill="#ffcfe5" opacity=".95" d="M510 221Q745 151 847 12Q963-35 1170-44C817 60 1059 184 510 221Z"/>
+    <path fill="#665efd" d="M842 381C1175 117 1429 214 1387-100L1486-80C1496 127 1412 324 842 381Z"/>
+    <path fill="#f96bee" d="M1171 476Q1591 306 1634-124L1756 63C1666 370 1468 405 1171 476Z"/>
+    <path fill="#ff9769" d="M1510 445Q1627 344 1705 169V555L1360 568Z"/>
+  </g>
+  <path d="M0 0H1600V500H0Z" fill="url(#light)"/>
+</svg>

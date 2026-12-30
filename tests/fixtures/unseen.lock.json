@@ -1,0 +1,14 @@
+{
+  "frozen": "2026-12-31T00:25:56+09:00",
+  "sha256": {
+    "tests/fixtures/unseen.inputs.json": "567ea5e30ee3a6d6fbb5e54c752a743f32601af7a5734dec6230344d0b854a6a",
+    "tests/fixtures/unseen.answers.json": "7841e3d458eca4a408359162c3ee9fbc88ada707468e36e9ce454f32e013f7c5",
+    "megafolder/reading.py": "71eead43779d1842417f4d21597388adc2a2c5600528574597089b41e4d8882d",
+    "megafolder/meaning.py": "0527a73159100299b2c644e507eca733e7ba91dfa8aa9fb8847f3b049b2517fc",
+    "megafolder/units.py": "3d00f0d7670bd4a77189c9fe561ddab2b51c37c3e358629e5d1a95cb970a4b93",
+    "megafolder/graph.py": "92f45e9493b67e942e1ed706e5d8873c7c7a08ee243c50bffda948795d544a75",
+    "megafolder/engine.py": "90d0542c532dd5d7fc41577cbd48fcf7d6a93f38a9055e094d97706e9fc4fa84",
+    "megafolder/amounts.py": "f422edead31a27028f7b62557a5d82a5f560a8267c86a09cf2d8ebacdf0a1890",
+    "tools/measure_local.py": "9169c37ad96b7ef3c3ba1b625985b8532d971295bf12cf79327207b995fb1a46"
+  }
+}

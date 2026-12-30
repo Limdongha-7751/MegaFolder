@@ -17,11 +17,11 @@ const fileIcon = f => {
   const ext = f.name.split('.').pop().toLowerCase();
   return `<span class="fileicon ${esc(ext)}">${I(ext==='csv'?'grid':['py','json'].includes(ext)?'code':'file')}</span>`;
 };
-const tone = d => ({B:'blue',A:'plum',C:'mint'})[d?.[0]] || 'steel';
-const emblem = d => I(({B:'tool',A:'film',C:'leaf'})[d?.[0]] || 'folder');
+const tone = d => ({B:'blue',A:'plum',C:'mint',D:'plum',E:'mint',F:'blue',G:'plum',H:'mint'})[d?.[0]] || 'steel';
+const emblem = d => I(({B:'tool',A:'film',C:'leaf',D:'film',E:'branch',F:'pin',G:'grid',H:'settings'})[d?.[0]] || 'folder');
 const states = {waiting:'대기',queued:'요청 준비',running:'분석 중',validating:'검증 중',stale:'이전 버전',failed:'실패',review:'검토 필요',limit:'한도 대기',complete:'완료'};
 const sources = {local:'로컬 검사',ai:'AI 분석',user:'직접 추가'};
-const labelTool = tool => tool==='claude'?'Claude Code':'Codex';
+const labelTool = tool => tool==='claude'?'Claude Code':'GPT · Codex';
 const navStorage = 'mega-folder-view';
 const safeSaved = () => {try{return JSON.parse(sessionStorage.getItem(navStorage))||{};}catch{return {};}};
 const prev = safeSaved();
@@ -67,8 +67,20 @@ async function action(b) {
   switch(act) {
     case 'menu':$('#shell').classList.toggle('navopen');break;
     case 'close':dlg.close();break;
-    case 'home':ui.home=true;await refresh(true);break;
-    case 'open':ui.home=false;ui.pid=id;ui.origin='local';await refresh(true);break;
+    case 'home':dlg.close();ui.home=true;await refresh(true);break;
+    case 'projects':projectPicker();break;
+    case 'compare':opinionsForm(id);break;
+    case 'resetDemo':
+      modal('예제를 처음부터 볼까요?',`<p>${esc(S.project.name)}의 처음 원문으로 새 시연 프로젝트를 엽니다. 지금 작업하던 버전과 검토 이력은 보존됩니다.</p>`,
+            btn('close','취소','','plain')+btn('newDemo','새 예제 열기','refresh','primary'));break;
+    case 'newDemo':{
+      const fresh=await call('reset_demo');
+      dlg.close();ui.pid=fresh.pid;ui.home=false;ui.origin='local';await refresh(true);notify('처음 원문으로 다시 시작합니다.');break;
+    }
+    case 'sample':await loadSample(d.variant);break;
+    case 'sampleRow':chooseSample(Number(d.i));break;
+    case 'sampleQuote':sampleQuote(Number(d.i));break;
+    case 'open':dlg.close();ui.home=false;ui.pid=id;ui.origin='local';await refresh(true);break;
     case 'examples':
       modal('예제 프로젝트 불러오기',`<p class="muted">조건마다 독립된 프로젝트가 생깁니다. 저장된 판정 없이 원문부터 검사합니다.</p>${examplesHTML(true)}<p class="muted">단서 삭제는 핵심 기록을 제외합니다. 단서 교체는 같은 파일명으로 다른 기록을 사용합니다. 이름 가림은 확장자까지 바꿉니다.</p>`,btn('close','닫기'),'large-modal');break;
     case 'demo':{
@@ -135,13 +147,13 @@ async function action(b) {
     case 'versions':versionsView(id);break;
     case 'version':{
       if(d.action==='discard'&&!d.confirmed){
-        modal('폐기 처리',`<p>${byVersion(findV(id))}을 검사와 인계에서 뺍니다. 이전 버전이 있으면 그 버전이 현행이 됩니다. 원문은 남고 복원할 수 있습니다.</p>`,
+        modal('폐기 처리',`<p>선택한 버전(${byVersion(findV(id))})을 검사와 인계에서 제외합니다. 이전 버전이 있으면 그 버전이 현행이 됩니다. 원문은 남고 복원할 수 있습니다.</p>`,
           btn('close','취소','','plain')+btn('version','폐기 처리','','primary',{id,action:'discard',confirmed:'1'}));break;
       }
       await mutate('version',{vid:id,action:d.action},'버전 상태를 갱신했습니다.');break;
     }
-    case 'approve':noteForm(id,true);break;
-    case 'resolve':noteForm(id);break;
+    case 'approve':await noteForm(id,true);break;
+    case 'resolve':await noteForm(id);break;
     case 'unresolve':await mutate('resolve',{vid:id,note:''},'검토 항목을 다시 열었습니다.');break;
     case 'commitResolve':case 'commitApprove':{
       const note=$('#note').value.trim();
@@ -150,10 +162,15 @@ async function action(b) {
     }
     case 'revise':{const v=await call('body',{vid:id});saveForm([],findV(id),v.body);break;}
     case 'handoff':await openHandoff();break;
+    case 'md':
     case 'copy':{
       if(!preview)throw Error('미리보기가 갱신될 때까지 기다려 주세요.');
       const fresh=await call('handoff',handoffData());
       if(!preview||fresh.token!==preview.token)throw Error('인계 내용이 바뀌었습니다. 창을 다시 열어 확인하세요.');
+      if(act==='md'){
+        saveBlob(new Blob([fresh.text],{type:'text/markdown;charset=utf-8'}),'HANDOFF.md');
+        break;
+      }
       if(!document.hasFocus())throw Error('이 창을 선택한 뒤 다시 복사하세요.');
       try{await navigator.clipboard.writeText(preview.text);}
       catch{
@@ -165,9 +182,8 @@ async function action(b) {
     case 'download':{
       if(!preview)throw Error('미리보기가 갱신될 때까지 기다려 주세요.');
       const blob=await call('zip',{...handoffData(),token:preview.token});
-      const link=document.createElement('a');link.href=URL.createObjectURL(blob);
-      link.download='MegaFolder_'+($('#mode').value==='review'?'검토용':'확정')+'_HANDOFF.zip';
-      dlg.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),20000);notify('ZIP 파일을 준비했습니다.');break;
+      saveBlob(blob,'MegaFolder_'+($('#mode').value==='review'?'검토용':'확정')+'_HANDOFF.zip');
+      break;
     }
     case 'ai':aiDialog();break;
     case 'check':await call('check');await refresh();renderAIStatus();break;
@@ -179,7 +195,7 @@ async function action(b) {
     }
     case 'saveScope':await mutate('scope',{vids:$$('input[name=scope]:checked').map(x=>x.value)},'AI 전송 범위를 저장했습니다. 연결 전에는 보내지 않습니다.');break;
     case 'consent':consentDialog(d.tool);break;
-    case 'rehearsal':await call('rehearsal',{tool:d.tool,checks:checks()});await refresh();aiDialog();break;
+
     case 'enable':await call('enable',{tool:d.tool,checks:checks(),after:$('#after').checked?'unchanged':'unknown',
       vids:current().filter(f=>f.allowAI).map(f=>f.versionId),choices:$$('input[name=choice]:checked').map(n=>n.value),
       future:$('#future').checked});await refresh();aiDialog();break;
@@ -241,8 +257,22 @@ dlg.addEventListener('close',()=>{
   pendingFiles=[];preview=null;handoffId++;
   if(showVerified&&!inFlight){showVerified=false;openVerified().catch(showError);}
 });
-refresh(true).catch(e=>{$('#main').innerHTML=empty('작업실을 열지 못했습니다',e.message,btn('retry','다시 시도','refresh','primary'),'warn');});
+refresh(true).then(()=>{if(location.hash==='#connect'){history.replaceState(null,'','/');aiDialog();}}).catch(e=>{$('#main').innerHTML=empty('작업실을 열지 못했습니다',e.message,btn('retry','다시 시도','refresh','primary'),'warn');});
 
+function difference(text,open=false){
+  if(!text)return '';
+  let changes;
+  if(!text.startsWith('--- 이전\n+++ 현재\n'))changes=`<p class="muted">${esc(text)}</p>`;
+  else{
+    const rows=text.split('\n').slice(2);
+    changes=`<div class="revision-diff" tabindex="0" aria-label="버전 간 차이">${rows.map((line,i)=>{
+      if(line.startsWith('@@ '))return i?'<hr>':'';
+      const [tone,label]=line[0]==='-'?['del','이전']:line[0]==='+'?['ins','현재']:['context','동일'];
+      return `<div class="${tone}"><small>${label}</small><span>${esc(line.slice(1))||' '}</span></div>`;
+    }).join('')}</div>`;
+  }
+  return `<details ${open?'open':''}><summary>이전 버전과 다른 부분</summary>${changes}</details>`;
+}
 async function showBody(id,q=''){
   const f=findV(id);
   if(!f)throw Error('현재 프로젝트의 버전을 선택하세요.');
@@ -253,7 +283,7 @@ async function showBody(id,q=''){
     `<div class="across"><span class="muted">${esc(f.source)} · ${fmt(f.created)}</span><span class="pill">${f.discarded?'폐기본':f.approved?'승인본':'승인 대기'}</span></div>
     <pre class="raw">${text}</pre>
     ${f.approved?`<p class="muted">승인 ${fmt(f.approved)} · ${esc(f.memo)}</p>`:''}
-    ${b.diff?`<details><summary>이전 버전과 다른 부분</summary><pre class="raw">${esc(b.diff)}</pre></details>`:''}
+    ${difference(b.diff)}
     <details><summary>원문 해시 · SHA-256</summary><code>${esc(b.sha)}</code></details>`,
     btn('versions','버전 관리','history','plain',{id})+(!f.discarded&&!f.blocked?btn('revise','수정본 만들기','edit','primary',{id}):'')+btn('close','닫기'),'medium');
   $('mark',dlg)?.scrollIntoView({block:'nearest'});
@@ -271,14 +301,16 @@ function versionsView(vid){
       ${btn('version',f.discarded?'복원':'폐기 처리','','plain small',{...data,action:f.discarded?'restore':'discard'})}</div></div>`;
     }).join('')}`,btn('close','닫기','','primary'),'medium');
 }
-function noteForm(vid,approve=false){
+async function noteForm(vid,approve=false){
   const f=findV(vid);
+  const body=approve?await call('body',{vid}):null;
   modal(approve?'버전 승인':'검토 기록',`<h3>${byVersion(f)}</h3>
     <p class="muted">${approve?'원문을 직접 확인한 뒤 현재 버전을 승인하세요. 승인해도 해결되지 않은 변경 항목은 인계에서 제외됩니다.':
     '수정이 필요하다면 수정본을 먼저 저장하세요. 현재 버전을 그대로 사용해도 되는 경우에만 근거를 남기세요.'}</p>
-    ${approve?'':citation(vid,f.impact.quote)}
+    ${approve?`<p class="muted">승인할 원문</p><pre class="raw sample">${esc(body.body)}</pre>
+      ${difference(body.diff,true)}`:citation(vid,f.impact.quote,f.impact.suggestion)}
     <label class="field">${approve?'승인 근거':'현재 버전을 유지하는 근거'}<textarea autofocus maxlength="300" id="note" placeholder="확인한 내용을 적어 주세요."></textarea></label>`,
-    btn('close','취소','','plain')+btn(approve?'commitApprove':'commitResolve',approve?'버전 승인':'확인 완료','keep','primary',{id:vid}));
+    btn('close','취소','','plain')+btn(approve?'commitApprove':'commitResolve',approve?'버전 승인':'확인 완료','keep','primary',{id:vid}),approve?'medium':'');
 }
 function manualForm(){
   const options=current().filter(f=>!f.blocked&&(ui.origin==='local'||f.allowAI));
@@ -290,6 +322,13 @@ function manualForm(){
     <label class="field">관계<select id="m-type">${S.types.map(s=>opt(s,s,false)).join('')}</select></label>
     <label class="field">연결 이유<input id="m-reason" maxlength="350" placeholder="두 자료가 어떻게 연결되나요?"></label>`,
     btn('close','취소','','plain')+btn('addLink','검증 후 추가','plus','primary'),'medium');
+}
+function saveBlob(blob,name){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);link.download=name;
+  dlg.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),20000);
+  notify(name+' 파일을 준비했습니다.');
 }
 function handoffData(){
   return {mode:$('#mode').value,selected:$$('input[name=include]:checked').map(el=>el.value),instruction:$('#instruction').value};
@@ -316,7 +355,7 @@ async function openHandoff(){
     <h3>포함할 승인본</h3><div class="checklist">${eligible.map(f=>`<label class="check"><input name="include" type="checkbox" value="${f.versionId}" checked>${byVersion(f)}</label>`).join('')||'<p class="muted">지금은 인계문만 내려받을 수 있습니다.</p>'}</div>
     <p class="muted">미승인·폐기·민감 자료와 충돌 버전은 제외합니다. ZIP은 이 기기에 다운로드됩니다.</p></section>
     <section><div class="across"><b>HANDOFF.md</b><span class="muted" id="handoff-state"></span></div><pre id="preview" class="raw"></pre></section></div>`,
-    btn('copy','인계문 복사','copy')+btn('download','ZIP 다운로드','download','primary'),'large-modal','handoff');
+    btn('copy','인계문 복사','copy')+btn('md','HANDOFF.md 다운로드','download')+btn('download','ZIP 다운로드','download','primary'),'large-modal','handoff');
   await previewHandoff();
 }
 function renderAIStatus(){
@@ -326,13 +365,13 @@ function renderAIStatus(){
   node.innerHTML=`<div class="notice ${S.ai.networkRestricted?'warning':''}">${I('safe')}<div><b>${S.ai.networkRestricted?'네트워크 제한 · 모델 호출 보류':'추가 지출 허용액 0원'}</b>
     <p>${S.ai.networkRestricted?'이 환경에서는 CLI로 자료를 전송하지 않습니다. 로컬 검사는 계속 사용할 수 있습니다.':'서명, 인증, 잔여 포함량과 유료 사용 차단을 모두 확인해야 분석을 시작합니다.'}</p></div></div>
     <div class="providers">${['codex','claude'].map(t=>{
-      const p=S.ai.probes[t], proof=S.ai.demos[t],ok=p?.status==='preflight_only';
+      const p=S.ai.probes[t], proof=S.ai.demos[t]||(S.ai.availableProof?.[t]?{state:'confirmed',cached:true,requests:0}:null),ok=p?.status==='preflight_only';
       return `<div><div class="across"><b>${labelTool(t)}</b><span class="pill">${S.ai.enabled.includes(t)?'범위 승인됨':ok?'로그인 확인':p?.status==='checking'?'확인 중':'연결 대기'}</span></div>
       <p>${ok?`공식 서명 확인 · ${esc(p.version)}<br>${t==='codex'?'ChatGPT 로그인 · 구독 유형 미확인':'claude.ai · firstParty · 개인 Pro'}`:
         esc(S.errors[p?.status]||'모델을 부르지 않고 인증부터 확인합니다.')}</p>
-      ${proof?`<small>가상 검증 ${esc(proof.state==='verified'?'성공':proof.state==='confirmed'?'확인됨':states[proof.state])} · ${proof.requests}회 ${esc(S.errors[proof.code]||'')}</small>`:''}
-      ${ok&&!S.ai.networkRestricted&&!S.ai.enabled.includes(t)&&!['running','validating'].includes(proof?.state)?
-      btn('consent',['verified','confirmed'].includes(proof?.state)?'전후 잔액 확인 및 연결':'가상 4건 검증 조건 확인','safe','small',{tool:t}):''}</div>`;
+      ${proof?`<small>${proof.cached?'저장된 연결 검증':'가상 검증'} ${esc(proof.state==='verified'?'성공':proof.state==='confirmed'?'확인됨':states[proof.state])} · ${proof.requests}회 ${esc(S.errors[proof.code]||'')}</small>`:''}
+      ${ok&&!S.ai.networkRestricted&&!S.ai.enabled.includes(t)&&['verified','confirmed'].includes(proof?.state)?
+      btn('consent','전후 잔액 확인 및 연결','safe','small',{tool:t}):''}</div>`;
     }).join('')}</div>
     <div class="actions wrap">${btn('check','서명·로그인 검사','refresh','small',{},activeTasks(S)?'disabled':'')}
     ${S.ai.enabled.length?btn('disable','전송 승인 해제','lock','small'):''}
@@ -341,25 +380,30 @@ function renderAIStatus(){
       <p>${j.validation==='primary_only'?'기본 결과만 검증됨 · 보조 분석 중단 · ':''}${esc(S.errors[j.code]||'')} ${j.secondary?'보조 요청 '+j.secondary+'회':''}</p></div>`:''}`;
 }
 function aiDialog(){
+  if(S.studio){
+    modal('촬영용 작업실',`<p>개인 작업실과 분리된 로컬 시연 환경입니다. 실제 모델 요청은 보내지 않습니다.</p><a href="/verify" class="verify-link">${I('branch')} 저장된 독립 실험 기록 보기 ${I('arrow')}</a><p class="muted">일반 실행의 가상 실험 기록만 읽습니다. 새 촬영을 시작하려면 촬영용 실행 파일을 다시 여세요.</p>`,btn('close','닫기'));
+    return;
+  }
   const fs=current();
-  modal('AI 연결 관리',`<div id="aistatus"></div>
+  modal('AI 연결 관리',`<a href="/verify" class="verify-link">${I("spark")} 독립 분석 · 드라마와 공연으로 실제 연결 확인 ${I("arrow")}</a><div id="aistatus"></div>
     <p class="muted">공식 화면에서 현재 계정의 포함량을 확인하세요. 계정 설정은 변경하지 않습니다.</p>
-    <div class="actions wrap"><a class="btn small" href="https://chatgpt.com/#settings/Usage" target="_blank" rel="noreferrer">ChatGPT 사용량 ${I('external')}</a>
+    <div class="actions wrap"><a class="btn small" href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">ChatGPT 사용량 ${I('external')}</a>
     <a class="btn small" href="https://claude.ai/settings/usage" target="_blank" rel="noreferrer">Claude 사용량 ${I('external')}</a></div>
-    ${fs.length?`<hr><div class="across"><h3>전송 범위 · ${esc(S.project.name)}</h3>${btn('toggleScope','허용 가능 항목 선택','','plain small')}</div>
+    ${fs.length?`<hr><div class="across"><h3>전송 범위 · ${esc(S.project.name)}</h3>${btn('toggleScope','전체 선택·해제','','plain small')}</div>
     <p class="muted">아래 버전의 파일명과 본문, 승인한 변경 및 근거만 전송합니다. 체크하지 않은 버전은 미검사입니다.</p>
     <div class="checklist">${fs.map(f=>`<label class="check"><input type="checkbox" name="scope" value="${f.versionId}" ${f.allowAI?'checked':''} ${f.blocked?'disabled':''}>${byVersion(f)} ${esc(f.blocked)}</label>`).join('')}</div>`:''}
-    <details><summary>분석 기록</summary>${S.jobs.map(j=>`<p class="muted">${fmt(j.updated)} · ${esc(labelTool(j.provider))} · ${states[j.state]} · 요청 ${j.requests}회 · ${j.elapsed} ms · ${esc(j.code||j.validation||'대기')}</p>`).join('')||'아직 분석 기록이 없습니다.'}</details>`,
+    <details><summary>분석 기록</summary>${S.jobs.map(j=>`<p class="muted">${fmt(j.updated)} · ${esc(labelTool(j.provider))} · ${states[j.state]} · 요청 ${j.requests}회 · 캐시 ${j.receipts?.filter(x=>x.cache).length||0}건 · ${j.elapsed} ms · ${esc(j.code||j.validation||'대기')}</p>`).join('')||'아직 분석 기록이 없습니다.'}</details>`,
     btn('close','닫기','','plain')+(fs.length?btn('saveScope','범위 저장','keep','primary'):''),'medium','ai');
   renderAIStatus();
 }
 function consentDialog(tool){
-  const confirm=['verified','confirmed'].includes(S.ai.demos[tool]?.state);
+  const confirm=['verified','confirmed'].includes(S.ai.demos[tool]?.state)||!!S.ai.availableProof?.[tool];
+  if(!confirm)throw Error('독립 검증과 유료 잔액 확인을 먼저 완료하세요.');
   const files=current().filter(f=>f.allowAI);
   const checks={personal:'웹 화면과 CLI가 같은 개인 계정입니다. 조직 계정이 아닙니다.',allowance:'공식 화면의 모든 관련 한도에 포함량이 충분히 남았습니다.',
     noCredits:'유료 크레딧 잔액이 0이고 자동 차감되지 않습니다.',noOverage:'추가 사용, 초과 과금, 유료 전환이 모두 차단됐습니다.',noReload:'자동 충전이 꺼져 있습니다.',
-    standard:'일반 속도의 구독 포함 모델이며 유료 전용 옵션이 없습니다.',network:'이 환경은 외부 네트워크 사용이 허용됩니다.',
-    consent:confirm?'아래 프로젝트 범위에서 5분 동안 자동 분석을 허용합니다.':'가상 문서 4개만 이 제공자에 한 번 보내는 데 동의합니다.'};
+    standard:'구독 포함 일반 모드이며 추가 요금이 발생하는 옵션이 없습니다.',network:'이 환경은 외부 네트워크 사용이 허용됩니다.',
+    consent:confirm?'이 프로젝트에서 5분간 자동 분석을 허용합니다. 변경 건당 이 서비스에 최대 2회 요청합니다.':'가상 문서 4개만 이 제공자에 한 번 보내는 데 동의합니다.'};
   modal(labelTool(tool)+(confirm?' · 전송 승인':' · 가상 검증'),`<p class="notice">하나라도 확인할 수 없으면 닫으세요. 로그인만으로 비용을 보장할 수 없습니다.</p>
     ${Object.entries(checks).map(([k,t])=>`<label class="check"><input type="checkbox" name="proof" value="${k}">${t}</label>`).join('')}
     ${confirm?`<label class="check"><input type="checkbox" id="after">검증 후 공식 사용량 화면을 새로 확인했고 유료 차감이 없습니다.</label>
@@ -367,11 +411,11 @@ function consentDialog(tool){
        <p>${files.map(f=>byVersion(f)).join(' · ')}</p>
        ${isInbox()?'<p>분류 후보로 제공할 프로젝트 이름</p>'+S.projects.filter(p=>p.id!=='inbox').map(p=>`<label class="check"><input name="choice" type="checkbox" value="${p.id}">${esc(p.name)}</label>`).join(''):''}
        <label class="check"><input id="future" type="checkbox">승인 시간 안에 직접 전송 허용을 표시한 새 자료도 자동 검사</label>`:''}`,
-    btn('close','취소','','plain')+btn(confirm?'enable':'rehearsal',confirm?'승인하고 재개':'가상 검증 1회','safe','primary',{tool}),'medium');
+    btn('close','취소','','plain')+btn('enable','승인하고 재개','safe','primary',{tool}),'medium');
 }
 
-function citation(vid,quote){
-  return `<button class="quote" data-act="body" data-id="${vid}" data-quote="${quoteAttr(quote)}"><div class="across"><b>${I('quote')} 원문 인용</b>${I('external')}</div><span>${esc(quote)}</span></button>`;
+function citation(vid,quote,suggestion=''){
+  return `<button class="quote" data-act="body" data-id="${vid}" data-quote="${quoteAttr(quote)}"><div class="across"><b>${I('quote')} 원문 인용</b>${I('external')}</div><span>${evidenceHTML(quote,suggestion)}</span></button>`;
 }
 function shortPath(f){
   const node=$('#trail'),row=f?.impact;
@@ -396,6 +440,79 @@ function pathView(row,f){
         <span class="number">${i+1}</span><div><b>${byVersion(other)}</b><p>${esc(p.quote)}</p></div>${I('chev')}</button></li>`;
     }).join('')}</ol></section>`;
 }
+function proposedPair(suggestion){
+  const parts=(suggestion||'').split(/→|->|⇒/);
+  if(parts.length!==2||!parts.every(x=>x.trim()))return null;
+  const before=parts[0].trim(),after=parts[1].trim().replace(/(?:으로|로)\s*(?:변경|수정|교체)하세요[.!]?$/,'').trim();
+  const first=before.match(/[‘“'"]([^’”'"]{1,180})[’”'"]$/);
+  const second=after.match(/^[‘“'"]([^’”'"]{1,180})[’”'"]$/);
+  if(first&&second)return [first[1],second[1]];
+  const amount=before.match(/(?:^|\s)([-+]?\d[\d.,:]*(?:\s*(?:초|분|시간|살|세|점|원|도|회|명|kg|g|%|℃))?)$/);
+  if(amount&&/^[-+]?\d[\d.,:]*(?:\s*(?:초|분|시간|살|세|점|원|도|회|명|kg|g|%|℃))?$/.test(after))return [amount[1],after];
+  return after?[before,after]:null;
+}
+function evidenceHTML(quote,suggestion=''){
+  const old=proposedPair(suggestion)?.[0]||suggestion?.match(/[‘“'"]([^’”'"]+)[’”'"](?:을|를)\s*[‘“'"]/)?.[1];
+  if(!old)return `<mark>${esc(quote)}</mark>`;
+  // Match the whole original expression once. Shared numbers can refer to different settings.
+  const start=quote.indexOf(old),end=start+old.length;
+  if(start<0||quote.indexOf(old,start+1)>=0)return esc(quote);
+  if((/^\d/.test(old)&&/\d/.test(quote[start-1]||''))||(/\d$/.test(old)&&/\d/.test(quote[end]||'')))return esc(quote);
+  return esc(quote.slice(0,start))+'<mark>'+esc(old)+'</mark>'+esc(quote.slice(end));
+}
+function pointOfView(f){
+  const o={...f.opinions,...f.trialOpinions},sources=[['local','로컬 분석'],['codex','GPT'],['claude','Claude'],['ai','최종 검증']];
+  const hasAI=!!(o.codex||o.claude);
+  if(!o.local&&!hasAI)return '';
+  const decision=f.review?'검토 기록 있음':f.approved?(f.memo?.includes('가상')?'예제 승인본':'버전 승인됨'):'승인 대기';
+  return `<section class="opinions">
+    <div class="across"><h3>분석 비교</h3>${btn('compare','근거 대조','branch','small plain',{id:f.versionId})}</div>
+    <div class="compare-steps">${sources.map(([k,t])=>{
+       const v=o[k];
+       return `<div><small>${t}</small>${v?marker(v.state):'<span class="undone">미실행</span>'}</div>`;
+    }).join('')}</div>
+    <div class="decision">${I('safe')}<span>사용자 결정 · ${esc(decision)}</span><small>${f.trialOpinions?'저장된 독립 실험':hasAI?'인용 검증':'로컬 결과만'}</small></div>
+  </section>`;
+}
+function opinionsForm(vid){
+  const f=findV(vid),o={...f.opinions,...f.trialOpinions};
+  const panel=(name,row,missing)=>`<section class="column-op"><div class="across"><h3>${name}</h3>${row?marker(row.state):'<span class="undone">미실행</span>'}</div>
+     ${row?`<p>${esc(row.reason)}</p>
+        <blockquote>${evidenceHTML(row.quote,row.suggestion)}</blockquote>
+        ${row.suggestion?`<p class="proposal">${esc(row.suggestion)}</p>`:''}
+        ${row.question?`<p>${esc(row.question)}</p>`:''}
+        ${row.evidence.map(e=>`<p class="muted">${esc(findV(e.versionId)?.name)} · ${esc(e.quote)}</p>`).join('')}`:`<p class="muted">${missing}</p>`}</section>`;
+  const conflict=!!(o.codex&&o.claude&&o.ai?.state==='검토');
+  modal('판단과 원문 · '+f.name,`<p class="muted">v${f.version} · ${esc(f.review||'버전 승인과 변경에 대한 동의는 따로 기록합니다.')}</p>
+    ${f.trialOpinions?`<div class="notice">${I('history')}<div><b>저장된 독립 실험 · ${S.experiment.providers.map(labelTool).join(' · ')}</b><p>원문과 변경 요청이 일치해 검증된 응답을 다시 표시합니다. 이 작업에서는 요청을 보내지 않았습니다. 사용자 결정과 인계는 선택한 검사 결과를 따릅니다.</p></div></div>`:''}
+    ${conflict?'<div class="notice warning">두 분석기의 판단 또는 근거를 대조하세요. 자동으로 수정하지 않습니다.</div>':''}
+    <div class="opinions-grid">${panel('GPT · Codex',o.codex,'이 버전의 검증된 GPT 응답이 없습니다.')}
+       ${panel('Claude',o.claude,'독립 검토를 실행하지 않았거나 검증된 응답이 없습니다.')}
+       ${panel('로컬 분석',o.local,'근거를 확인할 수 없습니다.')}
+       ${panel('최종 검증',o.ai,'검증할 모델 응답이 없습니다. 현재는 로컬 판단만 확인할 수 있습니다.')}</div>
+    <div class="notice">${I('safe')}<div><b>사용자 결정 · ${f.approved?'버전 승인됨':'승인 대기'}</b>
+    <p>${esc(f.review||f.memo||'이 변경에 대한 검토 기록이 없습니다.')}</p></div></div>`,
+    btn('close','닫기','','plain')+btn('body','원문 보기','eye','primary',{id:vid}),'large-modal');
+}
+function changePreview(suggestion){
+  const parts=proposedPair(suggestion);
+  if(!parts)return `<div class="action-note"><strong>수정 제안</strong>${esc(suggestion)}</div>`;
+  return `<div class="delta"><div><small>변경 전</small><strong>${esc(parts[0].trim())}</strong></div>${I('arrow')}<div><small>변경 제안</small><strong>${esc(parts[1].trim())}</strong></div></div>`;
+}
+function runStatus(){
+  if(isInbox())return '';
+  const job=activeJob(),tool=S.project.primary_tool;
+  const fromCache=job?.receipts?.filter(r=>r.cache).length||0;
+  const extra=job?.secondary?' · Claude '+job.secondary+'회':'';
+  const allowed=S.ai.enabled.includes(tool);
+  const label=ui.origin==='local'?'로컬 분석':job?.validation==='passed'||job?.validation==='primary_only'?labelTool(tool)+' · 검증 결과':'AI 분석 대기';
+  const status=activeTasks(S)?states[job?.state]||'연결 점검':allowed?'자동 분석 허용 중':S.studio?'시연 전용':S.ai.networkRestricted?'외부 통신 차단':'자동 전송 꺼짐';
+  const trial=S.project.demo?.split('/')[0];
+  return `<div class="run-status"><div class="run-identity">${I(ui.origin==='local'?'db':'spark')}<b>${esc(label)}</b><span>${esc(status)}</span></div>
+    <div class="run-tools"><span>${S.experiment?'실험 기록 있음 · ':''}${fromCache?'검증 캐시 '+fromCache+'건 · ':''}이 작업 요청 ${job?.requests||0}회${extra}</span>
+     ${['D','E'].includes(trial)?`<a href="/verify#${trial}">독립 실험 보기 ${I('chev')}</a>`:btn('ai','연결 관리','chev','plain small')}</div></div>`;
+}
+
 function compareBox(r){
   if(!r.opinions)return '';
   return `<details class="opinion"><summary>두 분석기의 원문과 의견</summary>
@@ -426,14 +543,14 @@ function renderDetail(){
     content=`<section class="verdict ${statics[f.state][0]}">
       <div class="across">${marker(f.state)}<span>${ui.origin==='local'?'로컬 검사 · 제안':'AI · 인용 검증됨'}</span></div>
       <p>${esc(r.reason)}</p>
-      ${r.suggestion?`<div class="action-note"><strong>수정 제안</strong>${esc(r.suggestion)}</div>`:''}
+      ${r.suggestion?changePreview(r.suggestion):''}
       ${r.question?`<div class="action-note"><strong>확인 질문</strong>${esc(r.question)}</div>`:''}</section>
-      ${citation(f.versionId,r.quote)}${compareBox(r)}${pathView(r,f)}
+      ${citation(f.versionId,r.quote,r.suggestion)}${pointOfView(f)}${pathView(r,f)}
       ${f.review?`<div class="notice"><div><b>검토 완료</b><p>${esc(f.review)}</p></div>${btn('unresolve','다시 열기','','small',{id:f.versionId})}</div>`:
       f.state!=='유지'?`<div class="review-actions">${btn('revise','수정본 만들기','edit','secondary small',{id:f.versionId})}
        ${f.approved?btn('resolve','검토 기록','keep','plain small',{id:f.versionId}):''}</div>`:''}`;
   }else if(noMatch){
-    content=empty('미검사',f.allowAI?'현재 버전에 대한 AI 검증 결과를 기다리고 있습니다.':'전송 범위에서 제외된 버전입니다.',btn('ai','전송 범위 확인','settings','small'),'history');
+    content=f.trialOpinions?pointOfView(f)+`<p class="muted">이 자료의 독립 실험은 이미 저장되었습니다. ‘근거 대조’에서 확인하세요. 프로젝트에 새 요청을 보내지 않습니다.</p>`:empty('미검사',f.allowAI?'현재 버전에 대한 AI 검증 결과를 기다리고 있습니다.':'전송 범위에서 제외된 버전입니다.',btn('ai','전송 범위 확인','settings','small'),'history');
   }else if(S.change&&ui.origin==='local'){
     content=empty('미검사','현재 변경의 근거를 검증하지 못했습니다. 이력을 확인하세요.',btn('tab','이력 확인','history','small',{tab:'history'}),'warn');
   }else{
@@ -471,7 +588,7 @@ function linksView(){
   const links=group(ui.linkFilter);
   $('#work').innerHTML=`<div class="subview">${originInfo()}<div class="across"><div><h2>자료 사이의 연결</h2>
     <p class="muted">양쪽 원문을 확인하세요. 거절한 연결은 다음 판단에서 제외합니다.</p></div>${btn('manual','연결 추가','plus','small secondary')}</div>
-    <div class="filterline">${Object.entries({'전체':'전체',candidate:'후보',accepted:'확인됨',rejected:'거절됨'}).map(([k,t])=>`<button class="filter ${ui.linkFilter===k?'on':''}" data-act="linkFilter" data-id="${k}">${t} <b>${group(k).length}</b></button>`).join('')}</div>
+    <div class="filterline">${Object.entries({'전체':'활성',candidate:'후보',accepted:'확인됨',rejected:'거절됨'}).map(([k,t])=>`<button class="filter ${ui.linkFilter===k?'on':''}" data-act="linkFilter" data-id="${k}">${t} <b>${group(k).length}</b></button>`).join('')}</div>
     <div class="edgelist">${links.map(r=>edgeBody(r)).join('')||empty('이 범위에 연결이 없습니다','두 파일의 원문을 직접 확인해 연결을 추가할 수 있습니다.','','branch')}</div></div>`;
 }
 function historyView(){
@@ -489,7 +606,7 @@ function projectForm(edit){
     <label class="field">프로젝트 이름<input id="pname" autofocus maxlength="60" placeholder="예) 리뉴얼 캠페인" value="${edit?esc(p.name):''}"></label>
     <label class="field">프로젝트 목표<textarea id="goal" maxlength="900" placeholder="무엇을 만들고 있나요?">${edit?esc(p.goal):''}</textarea></label>
     ${edit?`<label class="field">다음 AI에게 요청할 작업<textarea id="next" maxlength="900">${esc(p.next)}</textarea></label>
-      <label class="field">기본 분석기<select id="provider">${opt('codex','Codex · 기본',p.primary_tool==='codex')}${opt('claude','Claude Code · 개인 Pro',p.primary_tool==='claude')}</select></label>
+      <label class="field">기본 분석기<select id="provider">${opt('codex','GPT · Codex (기본)',p.primary_tool==='codex')}${opt('claude','Claude Code · 개인 Pro',p.primary_tool==='claude')}</select></label>
       <label class="check"><input id="cross" type="checkbox" ${p.cross_check?'checked':''}>Codex 판단이 모호하거나 충돌할 때만 별도 승인한 Claude로 교차 검사</label>
       <p class="muted">저장하면 기존 AI 전송 승인이 해제됩니다.</p>`:''}`,
       btn('close','취소','','plain')+btn(edit?'editProject':'newProject',edit?'저장':'만들기','','primary'));
@@ -570,7 +687,7 @@ async function refresh(reset=false) {
   }
   if(n!==requestNo)return;
   S=data;
-  if(reset){Object.assign(ui,{selected:null,tab:'files',filter:'전체',search:'',editing:false,draft:null,linkFilter:'전체'});}
+  if(reset){$("#main").scrollTop=0;$("#stage").scrollTop=0;Object.assign(ui,{selected:null,tab:'files',filter:'전체',search:'',editing:false,draft:null,linkFilter:'전체'});}
   try{sessionStorage.setItem(navStorage,JSON.stringify({pid:ui.pid,home:ui.home,origin:ui.origin}));}catch{}
   render();
   schedulePoll();
@@ -618,19 +735,31 @@ function modal(title,contents,footer='',cls='',mode='') {
   $('.modal-body',dlg).scrollTop=0;
   $('[autofocus]',dlg)?.focus();
 }
+const brand = () => `<button class="brand" data-act="home" aria-label="MegaFolder AI"><img src="/brand.svg" alt="">MegaFolder<span>AI</span></button>`;
 function topbar(){
-  const j=activeJob(), enabled=S.ai.enabled.length>0;
-  const waiting=!!S.ai.networkRestricted;
-  const label=activeTasks(S)?'작업 진행 중':enabled?'구독 확인됨':waiting?'AI 연결 대기':'AI 연결 설정';
-  $('#top').innerHTML=`<div class="crumb">${ico('menu','메뉴 열기','menu')}${I(ui.home?'home':isInbox()?'inbox':'folder')}
-    <span>${ui.home?'홈':isInbox()?'미분류':'프로젝트'}</span>${!ui.home&&!isInbox()?I('chev')+'<b>'+esc(S.project.name)+'</b>':'<b class="compact-brand">MegaFolder AI</b>'}</div>
-    <div class="row"><button class="connection ${enabled?'online':''}" data-act="ai"><i></i>${label} ${I('down')}</button>
-    ${ico('help','사용 안내','review')}</div>`;
+  const enabled=S.ai.enabled.length>0, busy=activeTasks(S);
+  const checked=Object.values(S.ai.probes).some(p=>p.status==='preflight_only');
+  const label=S.studio?'촬영 모드':busy?'확인 중':enabled?'전송 승인 중':S.ai.networkRestricted?'AI 연결 대기':checked?'AI 연결 관리':'AI 연결하기';
+  const connect=S.studio?`<a class="connection" href="/verify">${I('film')} 촬영 모드 · 실험 기록</a>`:`<button class="connection ${enabled?'online':busy?'checking':''}" data-act="ai"><i></i>${label} ${I('down')}</button>`;
+  if(ui.home){
+    const inbox=S.projects.find(p=>p.id==='inbox')?.count||0;
+    $('#top').innerHTML=`<div class="home-bar">
+      <div class="row">${ico('menu','메뉴 열기','menu')}${brand()}</div>
+      <nav aria-label="빠른 메뉴"><button data-act="projects">내 프로젝트</button>
+        <button data-act="open" data-id="inbox">미분류${inbox?'<small>'+inbox+'</small>':''}</button>
+        <button data-act="help">사용 안내</button></nav>
+      <div class="row">${btn('create','새 프로젝트','plus','plain small new-at-home')}${connect}</div>
+    </div>`;
+    return;
+  }
+  $('#top').innerHTML=`<div class="crumb">${ico('menu','메뉴 열기','menu')}${I(isInbox()?'inbox':'folder')}
+    <span>${isInbox()?'미분류':'프로젝트'}</span>${!isInbox()?I('chev')+'<b>'+esc(S.project.name)+'</b>':'<b class="compact-brand">MegaFolder AI</b>'}</div>
+    <div class="row">${connect}${ico('help','사용 안내','review')}</div>`;
 }
 function sidebar(){
   const projects=S.projects.filter(p=>p.id!=='inbox');
-  $('#nav').innerHTML=`<button class="brand" data-act="home"><img src="/brand.svg" alt="">MegaFolder<span>AI</span></button>
-    ${btn('create','새 프로젝트','plus','wide primary')}
+  $('#nav').innerHTML=`${brand()}
+    ${btn('create','새 프로젝트','plus','wide secondary')}
     <div class="navmain">
     <button class="navrow ${ui.home?'on':''}" data-act="home">${I('home')}홈</button>
     <button class="navrow ${!ui.home&&isInbox()?'on':''}" data-act="open" data-id="inbox">${I('inbox')}미분류<small>${S.projects.find(p=>p.id==='inbox').count}</small></button>
@@ -642,17 +771,19 @@ function sidebar(){
     <div class="localinfo">${I('safe')}<div><strong>내 기기에 저장</strong><span>SQLite · 로컬 전용</span></div></div></div>`;
 }
 function render(){
+  $('#shell').classList.toggle('at-home', ui.home);
   sidebar();topbar();
   document.title=(ui.home?'홈':S.project.name)+' · MegaFolder AI';
   $('#main').className=ui.home?'home-view':'project-view';
   if(ui.home){landing();return;}
+  ++demoSerial;
   const p=S.project;
   const files=current();
   $('#main').innerHTML=`<section class="projecthead"><div class="titlewrap"><div class="row"><h1 title="${esc(p.name)}">${esc(p.name)}</h1>
-    ${p.demo?'<span class="example">가상 예제</span>':''}${!isInbox()?ico('settings','목표와 프로젝트 설정','settings'):''}</div>
+    ${p.demo?'<span class="example">가상 예제</span>'+ico('resetDemo','예제 처음부터','refresh'):''}${!isInbox()?ico('settings','목표와 프로젝트 설정','settings'):''}</div>
     <p class="cut" title="${esc(p.goal)}">${esc(p.goal||'프로젝트 설정에서 목표를 추가하세요.')}</p></div>
     <div class="actions">${btn('save','자료 저장','plus','secondary')}
-    ${!isInbox()?btn('handoff','다음 AI에 넘기기','send','primary',{},files.length?'':'disabled'):''}</div></section>
+    ${!isInbox()?btn('handoff','다음 AI에 넘기기','send',S.change?'primary':'secondary',{},files.length?'':'disabled'):''}</div></section>
     <div class="tabsbar"><div class="tabs">${[['files','자료',files.length],...(!isInbox()?[['links','연결',S.links.filter(r=>r.decision!=='rejected').length]]:[]),['history','이력','']].map(([k,t,n])=>
      `<button data-act="tab" data-tab="${k}" class="tab ${ui.tab===k?'on':''}">${t} ${n!==''?'<span>'+n+'</span>':''}</button>`).join('')}</div>
     <div class="seg" aria-label="분석 출처">${[['local','로컬 검사'],['ai','AI 분석']].map(([k,t])=>`<button class="${ui.origin===k?'on':''}" data-act="origin" data-origin="${k}">${t}</button>`).join('')}</div></div>
@@ -662,31 +793,98 @@ function render(){
   filesView();
 }
 function examplesHTML(details=false){
-  return `<div class="examples">${Object.entries(S.catalog).map(([key,d])=>`<div class="demo ${tone(key)}">
+  return `<div class="examples">${(details?Object.entries(S.catalog):['D','E','B'].map(k=>[k,S.catalog[k]])).map(([key,d])=>`<div class="demo ${tone(key)}">
     <button class="demo-btn" data-act="demo" data-group="${key}" data-variant="base">
       <div class="across"><span class="demoicon">${emblem(key)}</span>${key==='B'?'<span class="recommend">추천 시연</span>':I('arrow','side-arrow')}</div>
       <strong>${esc(d.name)}</strong><span>${esc(d.description)}</span>
-    </button>${details&&key!=='C'?`<div class="variants">${Object.entries(S.variants).filter(([k])=>k!=='base').map(([k,v])=>btn('demo',v,'','tiny',{group:key,variant:k})).join('')}</div>`:''}
+    </button>${details&&['A','B'].includes(key)?`<div class="variants">${Object.entries(S.variants).filter(([k])=>k!=='base').map(([k,v])=>btn('demo',v,'','tiny',{group:key,variant:k})).join('')}</div>`:''}
     </div>`).join('')}</div>`;
 }
+function recentList(items){
+  return `<div class="recent">${items.map(p=>`<button class="recentrow" data-act="open" data-id="${esc(p.id)}">
+    <span class="symbol ${tone(p.demo)}">${emblem(p.demo)}</span><b>${esc(p.name)}</b><small>자료 ${p.count}개</small>${I('chev')}</button>`).join('')}</div>`;
+}
+function projectPicker(){
+  const list=S.projects.filter(p=>p.id!=='inbox');
+  modal('내 프로젝트',list.length?recentList(list):empty('첫 프로젝트를 만들어 보세요','한 작업에 쓰는 자료와 결정을 모아 둘 수 있어요.'),
+    btn('close','닫기','','plain')+btn('create','새 프로젝트','plus','primary'),'medium');
+}
+let demoView=null, demoVariant='base', demoSerial=0;
 function landing(){
   const list=S.projects.filter(p=>p.id!=='inbox');
-  $('#main').innerHTML=`<div class="landing"><div class="hero"><div class="intro">
-    <span class="eyebrow">${I('branch')} AI 프로젝트 작업실</span>
-    <h1>한 가지 결정이 바뀌면,<br><em>어떤 파일</em>을 고쳐야 할까요?</h1>
-    <p>여러 AI에서 만든 자료를 한곳에 모으세요.<br>파일 사이의 연결과 바꿔야 할 이유를 원문으로 확인하세요.</p>
-    <div class="actions">${btn('demo','예제 불러오기','grid','primary large',{group:'B',variant:'base'})}
-       ${btn('save','내 파일 저장','upload','secondary large')}</div></div>
-    <div class="folder-art" aria-hidden="true"><div class="back-cover"></div>
-    <div class="sheet a"><i></i><i></i><i></i></div><div class="sheet b">${I('code')}<i></i><i></i></div>
-    <div class="sheet c">${I('file')}<i></i><i></i></div>
-    <div class="front-cover"><img src="/brand.svg" alt=""></div><div class="seal">${I('link')}</div></div>
-    </div>
-    <div class="sectionhead"><div><h2>예제로 시작하기</h2><p>가상 원문을 불러와 이 기기에서 바로 검사합니다.</p></div>${btn('examples','다른 조건 보기','settings','plain small')}</div>
-    ${examplesHTML()}
-    ${list.length?`<div class="sectionhead"><h2>내 프로젝트</h2></div><div class="recent">${list.slice(0,5).map(p=>`<button class="recentrow" data-act="open" data-id="${p.id}"><span class="symbol ${tone(p.demo)}">${emblem(p.demo)}</span><b>${esc(p.name)}</b><small>자료 ${p.count}개</small>${I('chev')}</button>`).join('')}</div>`:
-      `<div class="hintline">${I('safe')}<span>외부 AI로 보내려면 먼저 자료 범위와 개인 구독을 확인해야 합니다.</span>${btn('ai','연결 관리','','plain small')}</div>`}
-    </div>`;
+  $('#main').innerHTML=`<div class="landing">
+    <section class="hero" aria-labelledby="mast-title">
+      <div class="intro">
+        <span class="eyebrow">${I('branch')} 변경 영향 분석</span>
+        <h1 id="mast-title">결정이 바뀌면,<br>어떤 파일을 고칠까요?</h1>
+        <p>여러 AI와 만든 자료를 한곳에 모으세요.<br>한 번의 변경이 어디까지 이어지는지 원문에서 확인하세요.</p>
+        <div class="actions"><button data-act="demo" data-group="B" data-variant="base" class="btn primary large">예제 불러오기 ${I('arrow')}</button>
+          ${btn('save','내 파일 저장','upload','secondary large')}</div>
+      </div>
+      <section class="showcase" aria-label="가상 자료의 로컬 검사 미리보기">
+        <div class="console-head">
+          <div class="console-name">${I('folder')}<strong>${esc(S.catalog.B.name)}</strong><span>로컬 예시</span></div>
+          <div class="preview-options" aria-label="예시 조건">
+            ${['base','swapped','missing'].map(k=>`<button data-act="sample" data-variant="${k}" aria-pressed="${k===demoVariant}">${esc(S.variants[k])}</button>`).join('')}
+          </div>
+        </div>
+        <div id="sample" aria-live="polite"></div>
+      </section>
+    </section>
+    ${list.length?`<section class="project-strip"><div class="sectionhead"><h2>내 프로젝트</h2>${btn('projects','전체 보기','chev','text-link plain small')}</div>${recentList(list.slice(0,3))}</section>`:''}
+    <section class="browse">
+      <div class="sectionhead"><div><h2>예제로 시작하기</h2><p>가상 자료로 파일과 파일이 연결되는 과정을 살펴보세요.</p></div>
+      ${btn('examples','다른 조건 보기','settings','text-link plain small')}</div>
+      ${examplesHTML()}
+    </section>
+    <footer class="home-foot"><div>${I('safe')}<span>내 기기에 저장 · 승인한 자료만 AI에 전송</span></div>
+       ${btn('ai','AI 연결 관리','chev','text-link plain small')}</footer>
+  </div>`;
+  loadSample(demoVariant);
+}
+async function loadSample(variant){
+  const target=$('#sample'), n=++demoSerial;
+  if(!target)return;
+  demoVariant=variant;
+  $$('.preview-options button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.variant===variant)));
+  target.setAttribute('aria-busy','true');
+  target.innerHTML='<p class="sample-wait">가상 원문을 대조하고 있습니다…</p>';
+  try{
+    const data=await call('preview',{group:'B',variant});
+    if(n!==demoSerial||!target.isConnected)return;
+    const keys=['수정','검토','유지'];
+    const ordered=[...data.rows].sort((a,b)=>b.path.length-a.path.length);
+    const pick=keys.map(k=>ordered.find(r=>r.state===k)).filter(Boolean);
+    demoView={data,pick};
+    target.innerHTML=`<div class="sample-counts">${keys.map(k=>`<div><span class="mini ${statics[k][0]}"></span>${k} <b>${data.rows.filter(r=>r.state===k).length}</b></div>`).join('')}</div>
+      <div class="sample-table">${pick.map((r,i)=>`<button data-act="sampleRow" data-i="${i}" aria-label="${esc(r.name)} · ${r.state} 근거 보기">
+        ${fileIcon(r)}<span class="cut">${esc(r.name)}</span>${marker(r.state)}${I('chev')}</button>`).join('')}</div>
+      <div class="sample-card"></div>`;
+    chooseSample(0);
+  } catch {
+    if(n===demoSerial&&target.isConnected)target.innerHTML=`<div class="sample-wait">미리보기를 열 수 없습니다.${btn('sample','다시 확인','refresh','small',{variant})}</div>`;
+  } finally {if(n===demoSerial)target.removeAttribute('aria-busy');}
+}
+function chooseSample(index){
+  const file=demoView?.pick[index];
+  if(!file||!$('.sample-card'))return;
+  $$('.sample-table button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  $('.sample-card').innerHTML=`<div class="across"><span class="sample-source">${I('branch')} ${esc(file.name)}</span>
+    <button data-act="sampleQuote" data-i="${index}">원문 보기 ${I('external')}</button></div>
+    <strong>${esc(file.suggestion||file.question||file.state)}</strong>
+    <p>${esc(file.reason)}</p>`;
+}
+function sampleQuote(index){
+  const file=demoView?.pick[index];
+  if(!file)return;
+  modal('예시 근거 · '+file.name,`<p class="muted">${esc(S.catalog.B.name)} · ${esc(S.variants[demoVariant])} · 가상 원문 로컬 검사</p>
+    <h3>변경 가정</h3><p>${esc(demoView.data.change)}</p>
+    <h3>현재 원문</h3><pre class="raw sample">${esc(file.quote)}</pre>
+    <h3>${marker(file.state)} ${esc(file.suggestion||file.question)}</h3>
+    <p>${esc(file.reason)}</p>
+    ${file.path.length?`<hr><p>${[...file.path,file.name].map(esc).join(' → ')}</p>`:''}
+    <p class="sample-note">예제를 불러오면 원문부터 다시 검사합니다. 변경을 승인한 뒤 결과를 확인하세요.</p>`,
+    btn('close','닫기','','plain')+btn('demo','이 조건으로 불러오기','arrow','primary',{group:'B',variant:demoVariant}),'medium');
 }
 function empty(text,sub,action='',icon='folder'){
   return `<div class="empty"><span class="emptyicon">${I(icon)}</span><h3>${esc(text)}</h3><p>${esc(sub)}</p>${action}</div>`;
@@ -694,6 +892,7 @@ function empty(text,sub,action='',icon='folder'){
 function originInfo(){
   if(ui.origin==='local')return '';
   const job=activeJob();
+  if(S.experiment)return `<div class="notice">${I('history')}<div><b>저장된 독립 실험 · ${S.experiment.providers.map(labelTool).join(' · ')}</b><p>‘근거 대조’에서 같은 원문의 응답을 볼 수 있습니다. 별도 프로젝트 분석을 하지 않은 파일은 미검사로 남습니다.</p></div><a class="btn small" href="/verify#${S.experiment.group}">결과 열기</a></div>`;
   const why=S.ai.networkRestricted?S.errors.network_restricted:(job?.validation==='primary_only'?'기본 결과만 검증됨 · 보조 중단 · ':'')+(S.errors[job?.code]||'허용한 버전의 검증된 응답만 표시합니다.');
   return `<div class="notice">${I('info')}<div><b>${labelTool(S.project.primary_tool)} · ${states[job?.state]||'대기'}</b><p>${esc(why)} ${job?.requests||0}회 요청</p></div>${btn('ai','연결 관리','','small')}</div>`;
 }
@@ -718,7 +917,7 @@ function filesView(){
     $('#work').innerHTML=empty('아직 저장된 자료가 없습니다','파일을 이곳에 끌어놓거나 텍스트를 붙여넣으세요.',btn('save','내 파일 저장','upload','primary'));
     return;
   }
-  $('#work').innerHTML=`<div class="split"><section class="filearea">${originInfo()}${fs.length?changeBox():''}
+  $('#work').innerHTML=`<div class="split"><section class="filearea">${runStatus()}${originInfo()}${fs.length?changeBox():''}
       <div id="trail" hidden aria-label="영향 전파 경로"></div>
       <div class="filters"><div id="filters"></div><div class="search">${I('search')}<input aria-label="파일명 검색" id="search" placeholder="파일 검색" value="${esc(ui.search)}"></div></div>
       <div id="list"></div></section><aside id="detail" aria-label="근거와 버전"></aside></div>`;

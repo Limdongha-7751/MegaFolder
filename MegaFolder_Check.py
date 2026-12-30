@@ -2,7 +2,6 @@
 import argparse
 import json
 import sys
-import time
 from pathlib import Path
 
 from megafolder import cli
@@ -52,42 +51,24 @@ def check(tool, root, live=False):
     if report["networkRestricted"]:
         report["status"] = "network_restricted"
         return report
-    report["status"] = "billing_unverified"
-    if not sys.stdin.isatty():
-        return report
-    print("공식 사용량 화면을 지금 확인하세요. 모르는 항목은 Enter로 중단합니다.")
-    print("Codex는 개인 ChatGPT, Claude는 개인 Pro만 허용합니다. 유료 모델·고속 모드 금지.")
-    print("구독 포함량이 충분하고 크레딧 잔액 0, 추가 사용과 자동 충전이 모두 꺼져 있어야 합니다.")
-    if input("같은 개인 계정과 위 조건 및 가상 자료 4건 전송을 확인하면 YES > ").strip() != "YES":
-        return report
-    report["billing"] = "user_observation"
-    permit = cli.Permit(tool, "smoke", time.monotonic() + 120, report["version"])
-
-    def start():
-        report.update(modelRequests=1, startedAt=now())
-    try:
-        report["validation"] = smoke(tool, root, permit, start)
-        report["status"] = "analysis_verified"
-    except Problem as exc:
-        report.update(status=exc.code, stage=exc.stage)
-    if report["modelRequests"]:
-        post = input("공식 화면에서 전후 유료 잔액 변동 없음 SAME / 변동 CHANGED / 미확인 Enter > ")
-        report["creditChange"] = {"SAME": "none_observed_by_user",
-                                  "CHANGED": "changed_by_user"}.get(post.strip(), "unverified")
-    report["blockers"] = [] if report["status"] == "analysis_verified" else [report["status"]]
+    # The legacy smoke CLI has no durable reservation. Live checks now go through TrialBook.
+    report["status"] = "verification_required"
     return report
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--test", action="store_true", help="가상 4건, 사용자 확인 후 조건부 1회")
+    ap.add_argument("--test", action="store_true", help="이전 명령 안내만 표시합니다. 실제 실험은 MegaFolder_Connect.cmd 사용")
     ap.add_argument("--only", choices=cli.TOOLS)
     ap.add_argument("--work", type=Path, default=BASE / "_local" / "scratch")
     ap.add_argument("--report", type=Path, help="덮어쓰기 없이 새 JSON 작성")
     args = ap.parse_args()
+    if args.test:
+        print("실제 분석은 MegaFolder_Connect.cmd에서만 시작하세요. 이 명령은 모델을 호출하지 않습니다.")
+        return 2
     rows = []
     for tool in ([args.only] if args.only else cli.TOOLS):
-        row = check(tool, args.work, args.test)
+        row = check(tool, args.work)
         rows.append(row)
         print(json.dumps(row, ensure_ascii=False, indent=2), flush=True)
         if row["modelRequests"] and row["creditChange"] != "none_observed_by_user":
@@ -95,7 +76,7 @@ def main():
     if args.report:
         with local_dir(args.report).open("x", encoding="utf8") as f:
             json.dump({"at": now(), "steps": rows}, f, ensure_ascii=False, indent=2)
-    good = "analysis_verified" if args.test else "preflight_only"
+    good = "preflight_only"
     return 0 if all(r["status"] == good for r in rows) else 1
 
 

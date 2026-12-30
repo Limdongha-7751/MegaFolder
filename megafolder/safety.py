@@ -21,6 +21,8 @@ SOURCES = ("ChatGPT", "Claude", "Gemini", "기타", "미상")
 EXTENSIONS = {".txt", ".md", ".csv", ".json", ".py", ".spec"}
 
 MESSAGES = {
+    "duplicate_trial": "이미 독립 검증에서 요청한 입력입니다. AI 연결 관리에서 저장된 실험 기록을 확인하세요.",
+    "studio_readonly": "촬영 모드에서는 저장된 검증 기록만 봅니다. 실제 연결 확인은 일반 실행에서 진행하세요.",
     "executable_not_found": "공식 사용자 설치 경로에서 CLI를 찾지 못했습니다.",
     "signature_invalid": "실행 파일의 유효한 공식 서명을 확인할 수 없습니다.",
     "permission_denied": "이 경로의 읽기·쓰기 또는 실행 권한이 없습니다.",

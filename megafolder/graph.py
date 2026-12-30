@@ -5,6 +5,7 @@ import itertools
 import re
 from collections import deque
 
+from .meaning import explicit_relations
 from .reading import Doc, cosine, ordered, tfidf
 
 DISPLAY = re.compile(r"표시|배지|라벨|화면|배너|출력|판정|등급|안내문|상태")
@@ -76,9 +77,13 @@ def discover(files):
     docs = [Doc(f) for f in files]
     vecs = tfidf([d.text for d in docs])
     links = []
+    explicit = explicit_relations(docs)
     for i, j in itertools.combinations(range(len(docs)), 2):
         a, b = docs[i], docs[j]
         if a.archive or b.archive:
+            continue
+        if grounded := explicit.get(frozenset((a.id,b.id))):
+            links.append(grounded)
             continue
         score = cosine(vecs[i], vecs[j])
         if ((b.records or b.cases) and DISPLAY.search(a.text)) or (b.records and a.formula):

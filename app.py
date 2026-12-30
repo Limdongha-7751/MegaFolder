@@ -14,19 +14,27 @@ from pathlib import Path
 from megafolder import __version__
 from megafolder.bridge import Bridge
 from megafolder.handoff import build
-from megafolder.safety import BASE, MESSAGES, Problem, dumps, require, strict_json
-from megafolder.workspace import Workspace, INBOX
+from megafolder.trials import TrialBook
+from megafolder.safety import BASE, MESSAGES, Problem, dumps, require, strict_json, local_dir, uid
+from megafolder.workspace import Workspace, INBOX, preview_example
 
-ASSETS = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
+ASSETS = {"/verify": ("trials.html", "text/html"), "/trials.js": ("trials.js", "text/javascript"),
+          "/trials.css": ("trials.css", "text/css"),
+          "/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
           "/style.css": ("style.css", "text/css"), "/brand.svg": ("brand.svg", "image/svg+xml"),
-          "/icons.svg": ("icons.svg", "image/svg+xml")}
+          "/icons.svg": ("icons.svg", "image/svg+xml"), "/mesh.svg": ("mesh.svg", "image/svg+xml"),
+          "/home.css": ("home.css", "text/css"), "/connections.css": ("connections.css", "text/css")}
 LIMIT = 10 * 1024 * 1024
 
 
 class Application:
-    def __init__(self, data):
-        self.ws = Workspace(data)
+    def __init__(self, data, studio=False):
+        self.studio = studio
+        root = local_dir(data)
+        self.archive = root / "workspace.sqlite3" if studio else None
+        self.ws = Workspace(root / "studio" / uid() if studio else root)
         self.ai = Bridge(self.ws)
+        self.trials = TrialBook(self.ai)
         self.nonce = secrets.token_urlsafe(32)
 
     def dispatch(self, op, body):
@@ -37,8 +45,24 @@ class Application:
         require(type(pid) is str)
         origin = body.get("origin", "local")
         require(origin in ("local", "ai"))
+        if op == "trials":
+            return self.trials.status(self.archive)
+        if self.studio:
+            require(op not in ("trial_start","trial_balance","check","enable","resume","rehearsal"),
+                    code="studio_readonly")
+        if op == "trial_start":
+            return self.trials.start(body["tool"], body["scenario"], body.get("checks"),
+                                     body.get("before"), body.get("fingerprint"))
+        if op == "trial_balance":
+            return self.trials.confirm(body["id"], body.get("balance"), body.get("after"))
         if op == "state":
-            return {**ws.snapshot(pid, origin), "ai": a.status(pid), "errors": MESSAGES, "version": __version__}
+            ai = a.status(pid)
+            ai["availableProof"] = {} if self.studio else self.trials.reusable()
+            view = ws.snapshot(pid,origin)
+            self.trials.attach_comparison(view,self.archive)
+            return {**view,"ai":ai,"errors":MESSAGES,"version":__version__,"studio":self.studio}
+        if op == "preview":
+            return preview_example(body.get("group"), body.get("variant"))
         if op == "body":
             return ws.body(pid, body["vid"])
         if op == "demo":
@@ -51,14 +75,15 @@ class Application:
         if op == "disable":
             a.disable(pid)
             return {"ok": True}
-        if op == "rehearsal":
-            a.rehearsal(pid, body["tool"], body.get("checks"))
-            return {"ok": True}
         if op == "resume":
             a.resume(pid)
             return {"ok": True}
         require(type(rev) is int, code="stale")
+        if op == "reset_demo":
+            return {"pid":ws.reset_demo(pid,rev)}
         if op == "enable":
+            if body["tool"] not in a.status(pid)["demos"]:
+                self.trials.reauthorize(body["tool"],body.get("checks"),body.get("after"))
             a.enable(pid, rev, body["tool"], body.get("checks"), body.get("after"),
                      body["vids"], body.get("choices", []), body.get("future", False))
             return {"ok": True}
@@ -187,14 +212,17 @@ def main():
     parser.add_argument("--data", type=Path, default=BASE / "_local")
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--connect", action="store_true", help="AI 연결 화면으로 시작합니다. 자동 전송은 하지 않습니다.")
+    parser.add_argument("--studio",action="store_true",help="개인 자료와 분리된 빈 시연 환경을 엽니다.")
     args = parser.parse_args()
     try:
-        app = Application(args.data)
+        app = Application(args.data,args.studio)
         with LocalServer(app, args.port) as srv:
-            print(f"MegaFolder AI {__version__}  |  {srv.origin}/", flush=True)
+            start_url = srv.origin + ("/verify" if args.connect else "/")
+            print(f"MegaFolder AI {__version__}  |  {start_url}", flush=True)
             print("종료하려면 이 창에서 Ctrl+C를 누르세요. 자료는 로컬에 저장됩니다.", flush=True)
             if not args.no_browser:
-                threading.Timer(.4, webbrowser.open, args=(srv.origin + "/",)).start()
+                threading.Timer(.4, webbrowser.open, args=(start_url,)).start()
             try:
                 srv.serve_forever(.25)
             except KeyboardInterrupt:

@@ -47,3 +47,12 @@ CREATE TABLE IF NOT EXISTS jobs(
  secondary INTEGER DEFAULT 0, validation TEXT DEFAULT '', billing TEXT DEFAULT 'unverified'
 );
 CREATE INDEX IF NOT EXISTS project_jobs ON jobs(project,rev);
+
+CREATE TABLE IF NOT EXISTS model_cache(
+ id TEXT PRIMARY KEY, project TEXT REFERENCES projects(id), tool TEXT NOT NULL, phase TEXT NOT NULL,
+ result TEXT NOT NULL, generated TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS model_receipts(
+ seq INTEGER PRIMARY KEY, job TEXT NOT NULL REFERENCES jobs(id), tool TEXT NOT NULL, phase TEXT NOT NULL,
+ cache INTEGER NOT NULL DEFAULT 0, generated TEXT NOT NULL, recorded TEXT NOT NULL
+);

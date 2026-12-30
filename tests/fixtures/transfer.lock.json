@@ -1,0 +1,31 @@
+{
+  "frozen": "2026-12-31T00:06:42+09:00",
+  "baseline": "e3595a6a6b97357fced6efa031d60d58c4eeb948",
+  "sha256": {
+    "examples/cases/base/D/대본.txt": "0244f97782ae47b3bc31c54bcf0ccbc662eb18ed640e328806229b8020c17b87",
+    "examples/cases/base/D/배경설정.txt": "a5c108d9c167e99660e56faeeee4919fe332d899e327693f2903c4aea07c0ba0",
+    "examples/cases/base/D/인물설정.txt": "c398a92b29709960ac9baf9970e1162ad834dd9412717464c1fdd90a2a8f1d99",
+    "examples/cases/base/D/장면지시서.txt": "8520e3784f642364a9537270a92cc867f4916bd851ba74dd30c8a725de08c5c7",
+    "examples/cases/base/E/K8.txt": "3d2e4aa6f618a09029d8ff02f6258dc6ef717e55db5ea43de777dc23a261ebb7",
+    "examples/cases/base/E/N4.txt": "81af1c416ae60db9f45dfca12fce4d360a5ce7b2c34e61f89802f9243a8e6793",
+    "examples/cases/base/E/T5.txt": "65008c4c86aca0e2f25418588459fe14251edd227843299b7282cb14fb8a9a63",
+    "examples/cases/base/E/X1.txt": "94968c554cbc5dabbf191845f67a71d55f3c1dc6ba067bc9a682ca77923ad51f",
+    "examples/cases/base/F/C3.txt": "56a0c98cda59a6698cf2a3676d0f144458bb6a0344dcf5a6843e5bb5aab8565f",
+    "examples/cases/base/F/H6.txt": "798ab7c1b4ace24525e93a62c450492122577d16aad776611e01240710addeb4",
+    "examples/cases/base/F/M7.txt": "85fef158cc887eb4a8531bd1ee7d15e071c6000e8f7e9977ad634ab368984007",
+    "examples/cases/base/F/R2.txt": "26fdf307d3f09033238a723d1901a10de68310dd48e98350fa2c60910b36a739",
+    "examples/cases/base/G/B4.txt": "c3e20224ceec5f62497738d98d3bc746f0f09914ee697d9738ad21128b984835",
+    "examples/cases/base/G/D8.txt": "d380fdaa3c97e9745fb5052c1f1168e25e0df760e9c1c83f94788160b99df198",
+    "examples/cases/base/G/J5.txt": "8ade8e1f9d1e257f61bfe9cb69c260ff11e83aafa23b21d0fe0f3c79e1dca827",
+    "examples/cases/base/G/P6.txt": "d8c072ba1f322af938938d37056f8dd8b6e89d7bea17ff806dae7e96d4699d32",
+    "examples/cases/base/G/Y9.txt": "8090a0aa2c1f188c1440e6b7562d719ddf4f9ec9d3fb171319ad2101aa6965b0",
+    "examples/cases/base/H/A8.txt": "918eb0ac181beb071190cef6f55b2306b6968a33bfeb7e2bcf4e61e051bb000b",
+    "examples/cases/base/H/F9.txt": "119c2d71c0dc54536fcbb1da3a2d9284ccd54bae2729720f200328784e210325",
+    "examples/cases/base/H/S2.txt": "c284ed8ca3cfa6a32b3f7b5a0be9be523c011175f08c1e661f5609a5ce7e3a57",
+    "examples/cases/base/H/V3.txt": "9aadf8b5b9bfe1659f8f2b1c235be79150b996f583bd4c94ed86a0d57c48209e",
+    "examples/cases/base/H/W1.txt": "c54b282b71d838e6f74fc36faf0a6079d32a7fbb2ff5f2ab86abd0115fa9e77b",
+    "tests/fixtures/transfer.json": "8d73cd5fa118a42214f6c4b013f4181c7c3cf7b9a5acc0088b7a6e402a6c365e",
+    "examples/changes.json": "ff6c4accbc81b277e3657d0b344f3d650a4aaa63abf821a3f0a2bc8c1067ec37",
+    "examples/projects.json": "edb354d38f083dc6a5558312802a45b5c941101a17343663dea4fa965ce583bb"
+  }
+}

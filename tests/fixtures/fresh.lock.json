@@ -1,0 +1,7 @@
+{
+  "frozen": "2026-12-31T00:59:01+09:00",
+  "sha256": {
+    "tests/fixtures/fresh.inputs.json": "f4113ae06f1be23abac27f3a7b24d770b4a21c60c1228b479ef12780ad26ce22",
+    "tests/fixtures/fresh.answers.json": "03f3a0f930cba8641f553cdfd5cf1c650c13cfb5f34ca8ca6b61686d9ac5a64d"
+  }
+}

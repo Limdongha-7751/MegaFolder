@@ -7,7 +7,7 @@ import threading
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import contracts, engine, graph, reading
+from . import contracts, reading, scoped
 from .safety import (BASE, MAX_BATCH, MAX_FILE, MAX_FILES, SOURCES, Problem, digest, dumps,
                      filename, local_dir, now, require, risk, strict_json, string, uid)
 
@@ -16,6 +16,41 @@ VARIANTS = {"base": "기본", "missing": "단서 삭제", "swapped": "단서 교
 EXAMPLES = BASE / "examples"
 DEMO = strict_json((EXAMPLES / "projects.json").read_bytes())
 ACTIVE = ("queued", "running", "validating")
+
+
+def example_inputs(group, variant):
+    require(type(group) is str and group in DEMO and type(variant) is str and variant in VARIANTS)
+    directory = EXAMPLES / "cases" / variant / group
+    require(directory.is_dir() and not directory.is_symlink()
+            and directory.resolve().is_relative_to(EXAMPLES.resolve()), "이 예제에는 해당 조건이 없습니다.")
+    entries, size = [], 0
+    for f in sorted(directory.iterdir()):
+        if not f.is_file() or f.is_symlink():
+            continue
+        require(f.stat().st_size <= MAX_FILE and len(entries) < MAX_FILES, code="size_limit")
+        data = f.read_bytes()
+        size += len(data)
+        require(size <= MAX_BATCH, code="size_limit")
+        entries.append({"name": filename(f.name), "text": data.decode("utf8")})
+    seed = DEMO[group].get("change") or strict_json((EXAMPLES / "changes.json").read_bytes())[group]
+    return entries, seed
+
+
+def preview_example(group, variant):
+    """Read only bundled inputs. No workspace, persisted decision, CLI, or evaluation fixture."""
+    entries, change = example_inputs(group, variant)
+    pid = uid()
+    files = [dict(e, id=uid(), versionId=uid(), projectId=pid) for e in entries]
+    names = {d["id"]: d["name"] for d in files}
+    scope = contracts.make_request("discovery", pid, files, live=False)
+    links = contracts.verify("discovery", scope, contracts.envelope(scope, "discovery", scoped.discover(files)), files)
+    scope = contracts.make_request("impact", pid, files, change=change, links=links, live=False)
+    rows = scoped.impact(files, change, links)
+    checked = contracts.verify("impact", scope, contracts.envelope(scope, "impact", rows), files)
+    return {"source": "local", "change": change, "links": len(links),
+            "rows": [{**{k: r[k] for k in ("state", "reason", "quote", "suggestion", "question")},
+                      "name": names[r["id"]], "path": [names[q["id"]] for q in r["evidence"]]}
+                     for r in checked]}
 
 
 def one(db, sql, args=(), *, needed=True):
@@ -116,13 +151,13 @@ def local_scan(db, p):
     hit = one(db, """SELECT result FROM results WHERE project=? AND origin='local' AND phase='discovery'
                      AND basis=? AND policy=? ORDER BY seq DESC LIMIT 1""",
               (p["id"], identity, contracts.policy_digest()), needed=False)
-    links = strict_json(hit["result"]) if hit else graph.discover(files)
+    links = strict_json(hit["result"]) if hit else scoped.discover(files)
     checked = contracts.verify("discovery", request, contracts.envelope(request, "discovery", links), files)
     record(db, p, "local", "discovery", identity, checked)
     if change := approved_change(db, p["id"]):
         merged = merge_votes(db, p, identity, checked)
         scope = contracts.make_request("impact", p["id"], files, change=change, links=merged, live=False)
-        rows = engine.impact(files, change, merged)
+        rows = scoped.impact(files, change, merged)
         checked = contracts.verify("impact", scope, contracts.envelope(scope, "impact", rows), files)
         record(db, p, "local", "impact", identity, checked)
 
@@ -242,13 +277,8 @@ class Workspace:
             return insert_project(db, name, goal)
 
     def demo(self, group="B", variant="base"):
-        require(group in DEMO and variant in VARIANTS)
+        entries, seed = example_inputs(group, variant)
         block = DEMO[group]
-        directory = EXAMPLES / "cases" / variant / group
-        require(directory.is_dir(), "이 예제에는 해당 조건이 없습니다.")
-        entries = [{"name": f.name, "text": f.read_bytes().decode("utf8")} for f in sorted(directory.iterdir())
-                   if f.is_file() and not f.is_symlink()]
-        seed = block.get("change") or strict_json((EXAMPLES / "changes.json").read_bytes())[group]
         with self.db() as db:
             title = block["name"] + ("" if variant == "base" else " · " + VARIANTS[variant])
             name, suffix = title, 1
@@ -258,6 +288,14 @@ class Workspace:
             pid = insert_project(db, name, block["goal"], group + "/" + variant, seed)
             put(db, pid, entries, demo=True)
             return pid
+
+    def reset_demo(self, pid, rev):
+        """Restore the demonstration into a fresh project, preserving all previous history."""
+        with self.db(False) as db:
+            row = project(db,pid,rev)
+            require(row["demo"] and "/" in row["demo"], "가상 예제만 처음부터 시작할 수 있습니다.")
+            group,variant = row["demo"].split("/",1)
+        return self.demo(group,variant)
 
     def save(self, pid, items, rev=None):
         with self.db() as db:
@@ -439,8 +477,12 @@ class Workspace:
                         project=? AND rev=? AND origin=? AND result_id=? ORDER BY seq""",
                         (pid, p["rev"], origin, seq))}
             judgments = {r["versionId"]: r for r in rows}
+            opinions = {source: {r["versionId"]:r for r in last(db,p,source,"impact")[1]}
+                        for source in ("local","codex","claude","ai")}
             for f in files:
                 f["impact"] = judgments.get(f["versionId"]) if f["current"] else None
+                f["opinions"] = {k:v[f["versionId"]] for k,v in opinions.items()
+                                 if f["current"] and f["versionId"] in v}
                 f["review"] = decisions.get(f["versionId"], {}).get("note", "")
                 f["state"] = f["impact"]["state"] if f["impact"] else "미검사"
                 f["links"] = sum(f["id"] in (r["fromId"], r["toId"])
@@ -464,6 +506,9 @@ class Workspace:
             history = many(db, "SELECT * FROM history WHERE project=? ORDER BY seq DESC LIMIT 150", (pid,))
             changes = many(db, "SELECT * FROM changes WHERE project=? ORDER BY seq DESC", (pid,))
             jobs = many(db, "SELECT * FROM jobs WHERE project=? ORDER BY rowid DESC LIMIT 12", (pid,))
+            for job in jobs:
+                job["receipts"] = many(db,"""SELECT tool,phase,cache,generated,recorded
+                                  FROM model_receipts WHERE job=? ORDER BY seq""",(job["id"],))
             return dict(project=p, projects=projects, files=files, links=merged, origin=origin, change=change,
                         history=history, changes=changes, jobs=jobs, recommendations=recommendations,
                         catalog=DEMO, variants=VARIANTS, types=contracts.TYPES, sources=SOURCES)

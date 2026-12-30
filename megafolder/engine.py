@@ -5,6 +5,8 @@ import re
 from decimal import localcontext
 from .amounts import analyze_amount, parse_amount
 from .graph import Graph
+from .units import unit_rows
+from .meaning import AGE, DURATION, age_rows, schedule_rows
 from .reading import Doc, MOTIF, Q, ordered, words
 
 # Generic colour vocabulary. No project IDs, entity aliases, fixture values or filenames.
@@ -164,15 +166,20 @@ def impact(files, change, links):
     graph = Graph(docs, links)
     amount = parse_amount(change)
     palette = split_colors(change)
-    if amount:
-        # Each operand has at most 12 integer and 6 fractional digits. A lookup,
-        # up to five factors and one initial value fit exactly in 109 digits.
-        with localcontext(prec=112):
+    # 112 digits cover the bounded decimal lookup chains without rounding.
+    with localcontext(prec=112):
+        if m := AGE.search(change):
+            rows = list(age_rows(docs, m, graph))
+        elif m := DURATION.search(change):
+            rows = list(schedule_rows(docs, m, graph))
+        elif (rows := unit_rows(docs, change, graph)) is not None:
+            pass
+        elif amount:
             rows = list(analyze_amount(docs, change, graph, amount))
-    elif palette:
-        rows = list(contextual(docs, change, graph, *palette))
-    else:
-        rows = list(general(docs, change, graph))
+        elif palette:
+            rows = list(contextual(docs, change, graph, *palette))
+        else:
+            rows = list(general(docs, change, graph))
     # User decisions override candidate evidence, including indirect paths.
     for i, (d, r) in enumerate(zip(docs, rows)):
         if any(frozenset([ev["id"], d.id]) in graph.rejected for ev in r["evidence"]):
