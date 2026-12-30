@@ -1,0 +1,30 @@
+{
+  "A": {
+    "f09.txt": "02.md",
+    "f02.txt": "07.txt",
+    "f10.txt": "09.json",
+    "f07.txt": "15.csv",
+    "f01.txt": "05.md",
+    "f06.txt": "08.txt",
+    "f11.txt": "22.txt",
+    "f04.txt": "10.json",
+    "f12.txt": "16.md",
+    "f03.txt": "11.csv",
+    "f05.txt": "19.txt",
+    "f08.txt": "18.md"
+  },
+  "B": {
+    "f09.txt": "첫화면.txt",
+    "f02.txt": "정산시험.csv",
+    "f10.txt": "통과규칙.py",
+    "f07.txt": "현장일지.md",
+    "f01.txt": "보상.json",
+    "f06.txt": "음성대본.md",
+    "f11.txt": "재생설정.json",
+    "f04.txt": "입문안내.md",
+    "f12.txt": "시연테스트.py",
+    "f03.txt": "정산.py",
+    "f05.txt": "결과화면.spec",
+    "f08.txt": "외부연동.md"
+  }
+}

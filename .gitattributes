@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.jpg binary
+*.png binary
+*.zip binary
+examples/cases/** -text
+verification/task.txt -text
+verification/answer.schema.json -text

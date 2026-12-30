@@ -1,0 +1,1 @@
+# Python 3.12+ with SQLite. No third-party packages. No pip install required.

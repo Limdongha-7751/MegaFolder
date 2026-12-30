@@ -1,0 +1,1 @@
+{"R7":{"task":"K3","wins":1,"multiplier":2},"R2":{"task":"B8","wins":1,"multiplier":1}}
