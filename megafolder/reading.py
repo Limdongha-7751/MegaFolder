@@ -32,7 +32,11 @@ NUMBER = re.compile(r"^-?\d{1,12}(?:\.\d{1,6})?$")
 def number(value):
     if type(value) not in (str, int, float, Decimal):
         return None
-    s = str(value).strip().replace(",", "")
+    s = str(value).strip()
+    if "," in s:
+        if not re.fullmatch(r"-?\d{1,3}(?:,\d{3}){1,3}(?:\.\d{1,6})?", s):
+            return None
+        s = s.replace(",", "")
     if NUMBER.fullmatch(s):
         try:
             return Decimal(s)
@@ -42,7 +46,9 @@ def number(value):
 
 
 def fmt(value):
-    return format(value, "f").rstrip("0").rstrip(".") if isinstance(value, Decimal) and value % 1 else str(int(value))
+    s = format(value, "f") if isinstance(value, Decimal) else str(value)
+    s = s.rstrip("0").rstrip(".") if "." in s else s
+    return "0" if s == "-0" else s
 
 
 def words(text):

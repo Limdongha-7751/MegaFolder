@@ -1,0 +1,158 @@
+{
+  "at": "2026-12-30T23:33:28+09:00",
+  "source": "local",
+  "blind": false,
+  "modelRequests": 0,
+  "fullModelComparison": null,
+  "policy": "7b104ae5e5b0831f78a7d179e29382e41a4ded26e51c7fae1553848939bf0d89",
+  "total": {
+    "judgments": 94,
+    "matched": 94,
+    "requiredEvidence": 21,
+    "evidenceIncluded": 21,
+    "requiredLinks": 44,
+    "localLinks": 44,
+    "simpleLinks": 14,
+    "candidates": 98
+  },
+  "cases": [
+    {
+      "variant": "base",
+      "group": "A",
+      "judgments": 12,
+      "matched": 12,
+      "requiredEvidence": 4,
+      "evidenceIncluded": 4,
+      "requiredLinks": 5,
+      "localLinks": 5,
+      "simpleLinks": 3,
+      "candidates": 15,
+      "mismatches": [],
+      "incompleteEvidence": []
+    },
+    {
+      "variant": "base",
+      "group": "B",
+      "judgments": 12,
+      "matched": 12,
+      "requiredEvidence": 3,
+      "evidenceIncluded": 3,
+      "requiredLinks": 7,
+      "localLinks": 7,
+      "simpleLinks": 1,
+      "candidates": 11,
+      "mismatches": [],
+      "incompleteEvidence": []
+    },
+    {
+      "variant": "missing",
+      "group": "A",
+      "judgments": 11,
+      "matched": 11,
+      "requiredEvidence": 0,
+      "evidenceIncluded": 0,
+      "requiredLinks": 3,
+      "localLinks": 3,
+      "simpleLinks": 1,
+      "candidates": 11,
+      "mismatches": [],
+      "incompleteEvidence": []
+    },
+    {
+      "variant": "missing",
+      "group": "B",
+      "judgments": 11,
+      "matched": 11,
+      "requiredEvidence": 0,
+      "evidenceIncluded": 0,
+      "requiredLinks": 5,
+      "localLinks": 5,
+      "simpleLinks": 1,
+      "candidates": 9,
+      "mismatches": [],
+      "incompleteEvidence": []
+    },
+    {
+      "variant": "swapped",
+      "group": "A",
+      "judgments": 12,
+      "matched": 12,
+      "requiredEvidence": 4,
+      "evidenceIncluded": 4,
+      "requiredLinks": 5,
+      "localLinks": 5,
+      "simpleLinks": 3,
+      "candidates": 15,
+      "mismatches": [],
+      "incompleteEvidence": []
+    },
+    {
+      "variant": "swapped",
+      "group": "B",
+      "judgments": 12,
+      "matched": 12,
+      "requiredEvidence": 3,
+      "evidenceIncluded": 3,
+      "requiredLinks": 7,
+      "localLinks": 7,
+      "simpleLinks": 1,
+      "candidates": 11,
+      "mismatches": [],
+      "incompleteEvidence": []
+    },
+    {
+      "variant": "masked",
+      "group": "A",
+      "judgments": 12,
+      "matched": 12,
+      "requiredEvidence": 4,
+      "evidenceIncluded": 4,
+      "requiredLinks": 5,
+      "localLinks": 5,
+      "simpleLinks": 3,
+      "candidates": 15,
+      "mismatches": [],
+      "incompleteEvidence": []
+    },
+    {
+      "variant": "masked",
+      "group": "B",
+      "judgments": 12,
+      "matched": 12,
+      "requiredEvidence": 3,
+      "evidenceIncluded": 3,
+      "requiredLinks": 7,
+      "localLinks": 7,
+      "simpleLinks": 1,
+      "candidates": 11,
+      "mismatches": [],
+      "incompleteEvidence": []
+    }
+  ],
+  "repetitions": 7,
+  "medianSoftwareMs": {
+    "setupAndDiscovery": 112.86,
+    "changeWithReuse": 23.97,
+    "firstReviewPackage": 155.81,
+    "repeatedPreviewAndZip": 14.57
+  },
+  "humanReviewTime": null,
+  "fullHandoffTime": null,
+  "platform": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "sqlite": "3.49.1"
+  },
+  "unittests": {
+    "ok": 104,
+    "seconds": 13.004,
+    "modules": {
+      "test_bridge": 16,
+      "test_cases": 19,
+      "test_cli": 20,
+      "test_contracts": 17,
+      "test_http": 6,
+      "test_workspace": 26
+    }
+  }
+}

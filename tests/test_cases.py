@@ -113,6 +113,25 @@ class ExtraProject(unittest.TestCase):
             "비누 만들기 활동은 Q86로 등록.", "비누 만들기 활동은 H55로 등록.", '{"Q86":6,"H55":6}'))]
         self.assertEqual(run(items, "비누 만들기 6점에서 11점으로 변경")[-1]["state"], "검토")
 
+    def test_long_products_keep_their_last_digit(self):
+        # Maximum supported factor count and exact integer arithmetic, even in a low-precision context.
+        from decimal import localcontext
+        factor = 999_999_999_989
+        raw = [dumps({"F91": 4}), dumps({"T24": {"slot": "F91", "units": factor}}),
+               "return base + prices[pack.slot]" + " * pack.units" * 5,
+               "trial,initial,expected\nT24,7,29\n"]
+        with localcontext(prec=12):
+            rows = run([dict(name=f"{i}.txt", text=t) for i, t in enumerate(raw)],
+                       "F91 지급량을 4원에서 5원으로 변경")
+        self.assertEqual(rows[-1]["state"], "수정")
+        self.assertIn(f"→ {7 + 5 * factor**5}", rows[-1]["suggestion"])
+
+    def test_malformed_grouping_never_silently_multiplies_amount(self):
+        from megafolder.reading import number
+        self.assertEqual(number("1,234,567"), 1234567)
+        for value in ("4,7", "1,,240", ",200", "10,"):
+            self.assertIsNone(number(value))
+
     def test_alias_discovery_without_mapping_table(self):
         items = [dict(name="가.md", text="도윤의 별명은 ‘잔물결’이다."),
                  dict(name="나.txt", text="잔물결은 강변 무대에서 공연한다.")]
